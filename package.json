@@ -1,0 +1,32 @@
+{
+  "name": "@avioweave/garden",
+  "version": "0.0.0",
+  "description": "AvioWeave Garden: cultivated ornamentals and food crops for three.js, planted in beds/rows/borders rather than scattered by habitat. Working codename, not yet confirmed. Part of the AvioWeave family.",
+  "type": "module",
+  "main": "src/index.js",
+  "private": true,
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "three": ">=0.170.0",
+    "@avioweave/plants": "*"
+  },
+  "keywords": [
+    "avioweave",
+    "three",
+    "threejs",
+    "procedural",
+    "garden",
+    "ornamentals",
+    "vegetables",
+    "flight-simulator"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/avioweave/garden.git"
+  }
+}
