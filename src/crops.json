@@ -1,0 +1,3027 @@
+{
+ "region": "Warren County, Virginia",
+ "zones": [
+  "6b",
+  "7a",
+  "7b"
+ ],
+ "defaultZone": "7a",
+ "frost": {
+  "6b": {
+   "lastSpring": "April 25-May 5",
+   "firstFall": "Oct 5-15"
+  },
+  "7a": {
+   "lastSpring": "April 15-25",
+   "firstFall": "Oct 15-25"
+  },
+  "7b": {
+   "lastSpring": "April 5-15",
+   "firstFall": "Oct 25-Nov 5"
+  }
+ },
+ "notes": [
+  "Use the USDA map to check the exact site. Zones are local planning references, not crop hardiness limits.",
+  "Windows are outdoor dates in MM-DD format. Fall means a later planting for fall harvest and may start in summer. A null window means the guide does not recommend that planting.",
+  "Frost and harvest timing are estimates. Allow for elevation, soil temperature, cultivar maturity and the actual forecast. Wait until frost danger passes for tender crops.",
+  "The planting ideas describe space sharing or succession. They do not imply pest control. Pest lists are scouting examples."
+ ],
+ "sources": [
+  [
+   "Virginia Cooperative Extension \u2022 SPES-673, planting windows, approximate frost dates and spacing, tables 1\u20133 and 5",
+   "https://www.pubs.ext.vt.edu/content/dam/pubs_ext_vt_edu/426/426-331/SPES-673.pdf"
+  ],
+  [
+   "USDA \u2022 Check your site on the Plant Hardiness Zone Map",
+   "https://planthardiness.ars.usda.gov/"
+  ],
+  [
+   "Plantmaps \u2022 Zone context for ZIP 22630",
+   "https://www.plantmaps.com/22630"
+  ],
+  [
+   "Virginia Cooperative Extension \u2022 Home vegetable pest guide",
+   "https://www.pubs.ext.vt.edu/content/dam/pubs_ext_vt_edu/456/456-018/ENTO-634-B.pdf"
+  ],
+  [
+   "Virginia Cooperative Extension \u2022 Vegetable gardening in containers",
+   "https://ext.vt.edu/content/pubs_ext_vt_edu/en/426/426-336/426-336.html"
+  ],
+  [
+   "University of Maryland Extension \u2022 Succession planning and garden layout",
+   "https://extension.umd.edu/resource/how-start-vegetable-garden"
+  ],
+  [
+   "University of Maryland Extension \u2022 Garlic",
+   "https://extension.umd.edu/resource/growing-garlic-home-garden"
+  ],
+  [
+   "University of Maryland Extension \u2022 Garlic spacing and fall planting",
+   "https://extension.umd.edu/sites/extension.umd.edu/files/2025-08/CCMG%20GIEI%20Fall%20Vegetable%20Gardening%20082325%20workshop.pdf"
+  ]
+ ],
+ "crops": [
+  {
+   "id": "tomato",
+   "name": "Slicing tomato",
+   "latin": "Solanum lycopersicum",
+   "group": "Fruiting vegetables",
+   "season": "Warm",
+   "summary": "Vigorous vines bear clusters of round fruit that ripen from green to red.",
+   "taste": "Juicy, sweet and tart with a savory finish.",
+   "harvest": "Jul\u2013Oct",
+   "harvestCue": "Pick when evenly colored and just yielding to pressure.",
+   "plantingMaterial": "Transplants",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-10",
+      "06-10"
+     ],
+     "fall": [
+      "06-10",
+      "07-10"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "04-20",
+      "06-20"
+     ],
+     "fall": [
+      "06-20",
+      "08-01"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "04-10",
+      "06-20"
+     ],
+     "fall": [
+      "06-20",
+      "08-01"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "18-36 in",
+    "betweenRows": "36-50 in"
+   },
+   "succession": false,
+   "pests": [
+    "Tomato hornworm",
+    "stink bugs",
+    "tomato fruitworm"
+   ],
+   "methods": [
+    "Sturdy cage",
+    "stake and ties",
+    "large container"
+   ],
+   "growingTip": "Install support at planting. For a bucket garden choose a compact patio cultivar and give it its own large container.",
+   "plantingIdea": "Grow early lettuce between transplants and clear it before the vines fill in.",
+   "guideCrop": "Tomatoes",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/tomato/packet-512.jpg",
+     "plant": "assets/garden/tomato/plant-512.png",
+     "harvest": "assets/garden/tomato/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/tomato/packet-768.jpg",
+     "plant": "assets/garden/tomato/plant-768.png",
+     "harvest": "assets/garden/tomato/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "bell_pepper",
+   "name": "Bell pepper",
+   "latin": "Capsicum annuum",
+   "group": "Fruiting vegetables",
+   "season": "Warm",
+   "summary": "Upright plants carry thick-walled hollow fruits beneath a canopy of pointed leaves.",
+   "taste": "Crisp and grassy when green, sweeter as the fruit turns red.",
+   "harvest": "Jul\u2013Oct",
+   "harvestCue": "Clip full-sized firm peppers, leaving a short stem.",
+   "plantingMaterial": "Transplants",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-10",
+      "07-10"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "04-20",
+      "07-20"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "04-10",
+      "08-01"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "12-24 in",
+    "betweenRows": "30-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Aphids",
+    "European corn borer",
+    "stink bugs"
+   ],
+   "methods": [
+    "Short stake",
+    "raised bed",
+    "draining bucket"
+   ],
+   "growingTip": "Support loaded branches and keep moisture steady as fruit expands.",
+   "plantingIdea": "Edge the bed with spring radishes before pepper plants spread.",
+   "guideCrop": "Peppers",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/bell_pepper/packet-512.jpg",
+     "plant": "assets/garden/bell_pepper/plant-512.png",
+     "harvest": "assets/garden/bell_pepper/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/bell_pepper/packet-768.jpg",
+     "plant": "assets/garden/bell_pepper/plant-768.png",
+     "harvest": "assets/garden/bell_pepper/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "eggplant",
+   "name": "Eggplant",
+   "latin": "Solanum melongena",
+   "group": "Fruiting vegetables",
+   "season": "Warm",
+   "summary": "Large soft leaves shade glossy purple fruit beneath a prickly green cap.",
+   "taste": "Mild and savory with a creamy texture when roasted.",
+   "harvest": "Jul\u2013Sep",
+   "harvestCue": "Cut while the skin is still shiny and seeds are pale.",
+   "plantingMaterial": "Transplants",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-01",
+      "07-10"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "04-20",
+      "07-20"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "04-10",
+      "08-01"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "18-24 in",
+    "betweenRows": "30-42 in"
+   },
+   "succession": false,
+   "pests": [
+    "Flea beetles",
+    "Colorado potato beetle",
+    "spider mites"
+   ],
+   "methods": [
+    "Stake",
+    "garden bed",
+    "large pot"
+   ],
+   "growingTip": "Set out after the soil warms. Tie branches loosely to keep fruit off the ground.",
+   "plantingIdea": "Allow room for a low border of basil outside the canopy.",
+   "guideCrop": "Eggplant",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/eggplant/packet-512.jpg",
+     "plant": "assets/garden/eggplant/plant-512.png",
+     "harvest": "assets/garden/eggplant/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/eggplant/packet-768.jpg",
+     "plant": "assets/garden/eggplant/plant-768.png",
+     "harvest": "assets/garden/eggplant/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "okra",
+   "name": "Okra",
+   "latin": "Abelmoschus esculentus",
+   "group": "Fruiting vegetables",
+   "season": "Warm",
+   "summary": "A tall heat-loving plant produces pale hibiscus-like flowers followed by upright pods.",
+   "taste": "Mild, grassy and tender, with juices that thicken stews.",
+   "harvest": "Jul\u2013Sep",
+   "harvestCue": "Check daily and clip small flexible pods before they turn woody.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-10",
+      "07-10"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "05-01",
+      "07-20"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "04-20",
+      "08-01"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "12-18 in",
+    "betweenRows": "36-48 in"
+   },
+   "succession": false,
+   "pests": [
+    "Aphids",
+    "Japanese beetles",
+    "stink bugs"
+   ],
+   "methods": [
+    "Rows",
+    "raised bed",
+    "large container for dwarf types"
+   ],
+   "growingTip": "Give tall varieties the north side of a sunny bed. Sow into warm soil.",
+   "plantingIdea": "Use the south edge for a short early crop of bush beans.",
+   "guideCrop": "Okra",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/okra/packet-512.jpg",
+     "plant": "assets/garden/okra/plant-512.png",
+     "harvest": "assets/garden/okra/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/okra/packet-768.jpg",
+     "plant": "assets/garden/okra/plant-768.png",
+     "harvest": "assets/garden/okra/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "cucumber",
+   "name": "Slicing cucumber",
+   "latin": "Cucumis sativus",
+   "group": "Squash & melons",
+   "season": "Warm",
+   "summary": "Tendrils anchor long vines that produce yellow flowers and elongated green fruits.",
+   "taste": "Cool, crunchy and refreshing.",
+   "harvest": "Jun\u2013Sep",
+   "harvestCue": "Pick firm fruit before it yellows or fills with tough seeds.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-01",
+      "06-10"
+     ],
+     "fall": [
+      "06-10",
+      "07-10"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "04-20",
+      "06-20"
+     ],
+     "fall": [
+      "06-20",
+      "07-20"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "04-10",
+      "06-10"
+     ],
+     "fall": [
+      "06-10",
+      "08-01"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "12-18 in",
+    "betweenRows": "48-72 in"
+   },
+   "succession": false,
+   "pests": [
+    "Striped cucumber beetle",
+    "spotted cucumber beetle",
+    "aphids"
+   ],
+   "methods": [
+    "A-frame trellis",
+    "mesh fence",
+    "large tub"
+   ],
+   "growingTip": "Train vines early and water at soil level. Allow pollinators access to flowers.",
+   "plantingIdea": "Use the open space beneath an A-frame for early leaf lettuce.",
+   "guideCrop": "Cucumbers",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/cucumber/packet-512.jpg",
+     "plant": "assets/garden/cucumber/plant-512.png",
+     "harvest": "assets/garden/cucumber/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/cucumber/packet-768.jpg",
+     "plant": "assets/garden/cucumber/plant-768.png",
+     "harvest": "assets/garden/cucumber/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "zucchini",
+   "name": "Zucchini",
+   "latin": "Cucurbita pepo",
+   "group": "Squash & melons",
+   "season": "Warm",
+   "summary": "A short-stemmed summer squash forms a broad mound of leaves and gold flowers.",
+   "taste": "Delicate, slightly sweet, with tender skin.",
+   "harvest": "Jun\u2013Sep",
+   "harvestCue": "Cut young glossy fruit at about 6\u20138 inches.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-05",
+      "06-10"
+     ],
+     "fall": [
+      "06-10",
+      "08-10"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "04-20",
+      "06-20"
+     ],
+     "fall": [
+      "06-20",
+      "08-20"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "04-10",
+      "06-20"
+     ],
+     "fall": [
+      "06-20",
+      "09-01"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "18-36 in",
+    "betweenRows": "36-60 in"
+   },
+   "succession": false,
+   "pests": [
+    "Squash vine borer",
+    "squash bug",
+    "cucumber beetles"
+   ],
+   "methods": [
+    "Wide raised bed",
+    "hill",
+    "half barrel"
+   ],
+   "growingTip": "Allow a full bush width and inspect the crown for borer damage.",
+   "plantingIdea": "Harvest nearby radishes before the squash leaves shade them.",
+   "guideCrop": "Squash, summer",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/zucchini/packet-512.jpg",
+     "plant": "assets/garden/zucchini/plant-512.png",
+     "harvest": "assets/garden/zucchini/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/zucchini/packet-768.jpg",
+     "plant": "assets/garden/zucchini/plant-768.png",
+     "harvest": "assets/garden/zucchini/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "butternut_squash",
+   "name": "Butternut squash",
+   "latin": "Cucurbita moschata",
+   "group": "Squash & melons",
+   "season": "Warm",
+   "summary": "Long vines carry tan winter squash with a solid neck and a small seed cavity.",
+   "taste": "Sweet, rich and nutty when roasted.",
+   "harvest": "Sep\u2013Oct",
+   "harvestCue": "Harvest fully tan fruit with a hard rind and corky stem before frost.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-05",
+      "07-01"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "04-20",
+      "07-10"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "04-10",
+      "07-20"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "2-4 ft",
+    "betweenRows": "3-10 ft"
+   },
+   "succession": false,
+   "pests": [
+    "Squash bugs",
+    "cucumber beetles",
+    "aphids"
+   ],
+   "methods": [
+    "Sprawling vines",
+    "sturdy arch",
+    "slings for fruit"
+   ],
+   "growingTip": "Direct runners down a path or support smaller varieties with wide fabric slings.",
+   "plantingIdea": "Let vines run into the space left by harvested spring peas.",
+   "guideCrop": "Squash, winter",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/butternut_squash/packet-512.jpg",
+     "plant": "assets/garden/butternut_squash/plant-512.png",
+     "harvest": "assets/garden/butternut_squash/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/butternut_squash/packet-768.jpg",
+     "plant": "assets/garden/butternut_squash/plant-768.png",
+     "harvest": "assets/garden/butternut_squash/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "pumpkin",
+   "name": "Pumpkin",
+   "latin": "Cucurbita pepo",
+   "group": "Squash & melons",
+   "season": "Warm",
+   "summary": "Large leaves and trailing runners surround orange, ribbed fruits.",
+   "taste": "Pie varieties have sweet earthy flesh. Carving types are often stringier.",
+   "harvest": "Sep\u2013Oct",
+   "harvestCue": "Cut with several inches of stem once the rind hardens.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-10",
+      "07-01"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "05-01",
+      "07-01"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "04-20",
+      "07-10"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "2-4 ft",
+    "betweenRows": "5-8 ft"
+   },
+   "succession": false,
+   "pests": [
+    "Squash vine borer",
+    "squash bugs",
+    "cucumber beetles"
+   ],
+   "methods": [
+    "Ground hills",
+    "wide rows",
+    "fence for miniature varieties"
+   ],
+   "growingTip": "Reserve space outside the main bed for runners. Keep ripening fruit off soggy soil.",
+   "plantingIdea": "Grow small bush beans nearby only where vines will not smother them.",
+   "guideCrop": "Pumpkin",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/pumpkin/packet-512.jpg",
+     "plant": "assets/garden/pumpkin/plant-512.png",
+     "harvest": "assets/garden/pumpkin/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/pumpkin/packet-768.jpg",
+     "plant": "assets/garden/pumpkin/plant-768.png",
+     "harvest": "assets/garden/pumpkin/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "watermelon",
+   "name": "Watermelon",
+   "latin": "Citrullus lanatus",
+   "group": "Squash & melons",
+   "season": "Warm",
+   "summary": "Lobed leaves spread along vines bearing round or oblong melons.",
+   "taste": "Very juicy and sweet, with a crisp bite.",
+   "harvest": "Jul\u2013Sep",
+   "harvestCue": "Look for a creamy yellow ground spot and a drying tendril beside the fruit.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-15",
+      "07-01"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "05-01",
+      "07-10"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "04-20",
+      "07-20"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "3-4 ft",
+    "betweenRows": "5-10 ft"
+   },
+   "succession": false,
+   "pests": [
+    "Cucumber beetles",
+    "melon aphid",
+    "spider mites"
+   ],
+   "methods": [
+    "Warm raised hills",
+    "ground vines",
+    "sling-supported mini melons"
+   ],
+   "growingTip": "Mulch after the soil warms. Give fruit room to develop on the ground.",
+   "plantingIdea": "Seedless varieties generally need a compatible seeded pollenizer flowering nearby.",
+   "guideCrop": "Watermelon",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/watermelon/packet-512.jpg",
+     "plant": "assets/garden/watermelon/plant-512.png",
+     "harvest": "assets/garden/watermelon/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/watermelon/packet-768.jpg",
+     "plant": "assets/garden/watermelon/plant-768.png",
+     "harvest": "assets/garden/watermelon/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "cantaloupe",
+   "name": "Cantaloupe",
+   "latin": "Cucumis melo",
+   "group": "Squash & melons",
+   "season": "Warm",
+   "summary": "A netted muskmelon with orange flesh grows on trailing vines.",
+   "taste": "Sweet, fragrant and soft when ripe.",
+   "harvest": "Jul\u2013Sep",
+   "harvestCue": "For slip varieties, look for a tan background and a stem that separates readily.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-01",
+      "07-01"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "04-20",
+      "07-01"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "04-10",
+      "07-10"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "24-36 in",
+    "betweenRows": "60-90 in"
+   },
+   "succession": false,
+   "pests": [
+    "Cucumber beetles",
+    "aphids",
+    "spider mites"
+   ],
+   "methods": [
+    "Hills",
+    "heavy trellis",
+    "mesh fruit slings"
+   ],
+   "growingTip": "Keep foliage dry when watering and cradle trellised fruit before ripening.",
+   "plantingIdea": "Fill a bed after a fast spring spinach crop.",
+   "guideCrop": "Muskmelon",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/cantaloupe/packet-512.jpg",
+     "plant": "assets/garden/cantaloupe/plant-512.png",
+     "harvest": "assets/garden/cantaloupe/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/cantaloupe/packet-768.jpg",
+     "plant": "assets/garden/cantaloupe/plant-768.png",
+     "harvest": "assets/garden/cantaloupe/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "pole_bean",
+   "name": "Pole bean",
+   "latin": "Phaseolus vulgaris",
+   "group": "Beans & peas",
+   "season": "Warm",
+   "summary": "Twining stems climb supports and bear pods over an extended season.",
+   "taste": "Tender, green and slightly sweet.",
+   "harvest": "Jun\u2013Sep",
+   "harvestCue": "Pick young pods before the seeds bulge.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-05",
+      "06-25"
+     ],
+     "fall": [
+      "06-25",
+      "07-01"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "04-20",
+      "06-20"
+     ],
+     "fall": [
+      "06-20",
+      "07-10"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "04-10",
+      "06-10"
+     ],
+     "fall": [
+      "06-10",
+      "07-20"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "4-12 in",
+    "betweenRows": "36-48 in"
+   },
+   "succession": false,
+   "pests": [
+    "Mexican bean beetle",
+    "Japanese beetle",
+    "aphids"
+   ],
+   "methods": [
+    "Pole teepee",
+    "string trellis",
+    "cattle panel"
+   ],
+   "growingTip": "Set supports before sowing so the roots remain undisturbed.",
+   "plantingIdea": "Use the north edge of the garden to keep the trellis from shading peppers.",
+   "guideCrop": "Beans, pole",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/pole_bean/packet-512.jpg",
+     "plant": "assets/garden/pole_bean/plant-512.png",
+     "harvest": "assets/garden/pole_bean/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/pole_bean/packet-768.jpg",
+     "plant": "assets/garden/pole_bean/plant-768.png",
+     "harvest": "assets/garden/pole_bean/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "bush_bean",
+   "name": "Bush snap bean",
+   "latin": "Phaseolus vulgaris",
+   "group": "Beans & peas",
+   "season": "Warm",
+   "summary": "Compact plants set a concentrated crop of tender green pods.",
+   "taste": "Crisp with a mild grassy sweetness.",
+   "harvest": "Jun\u2013Sep",
+   "harvestCue": "Snap off slender pods while they bend and break cleanly.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-05",
+      "06-25"
+     ],
+     "fall": [
+      "06-25",
+      "07-25"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "04-20",
+      "06-10"
+     ],
+     "fall": [
+      "06-10",
+      "08-01"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "04-10",
+      "06-10"
+     ],
+     "fall": [
+      "06-10",
+      "08-10"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "1-3 in",
+    "betweenRows": "24-36 in"
+   },
+   "succession": true,
+   "pests": [
+    "Mexican bean beetle",
+    "bean leaf beetle",
+    "leafhoppers"
+   ],
+   "methods": [
+    "Short rows",
+    "raised bed",
+    "draining container"
+   ],
+   "growingTip": "Sow successive short rows for staggered picking. Most varieties need no support.",
+   "plantingIdea": "Follow early radishes or lettuce with a summer bean crop.",
+   "guideCrop": "Beans, snap",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/bush_bean/packet-512.jpg",
+     "plant": "assets/garden/bush_bean/plant-512.png",
+     "harvest": "assets/garden/bush_bean/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/bush_bean/packet-768.jpg",
+     "plant": "assets/garden/bush_bean/plant-768.png",
+     "harvest": "assets/garden/bush_bean/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "lima_bean",
+   "name": "Bush lima bean",
+   "latin": "Phaseolus lunatus",
+   "group": "Beans & peas",
+   "season": "Warm",
+   "summary": "Broad flat pods contain plump pale beans that are shelled before use.",
+   "taste": "Buttery, starchy and mild when fully cooked.",
+   "harvest": "Jul\u2013Oct",
+   "harvestCue": "Shell when the pods are full but still green. Cook thoroughly.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-10",
+      "06-20"
+     ],
+     "fall": [
+      "06-20",
+      "07-10"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "05-01",
+      "06-20"
+     ],
+     "fall": [
+      "06-20",
+      "07-20"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "04-20",
+      "06-20"
+     ],
+     "fall": [
+      "06-20",
+      "08-01"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "3-6 in",
+    "betweenRows": "24-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Mexican bean beetle",
+    "stink bugs",
+    "aphids"
+   ],
+   "methods": [
+    "Warm rows",
+    "raised bed",
+    "poles for climbing types"
+   ],
+   "growingTip": "Wait for thoroughly warmed soil. The pictured bush type needs no poles.",
+   "plantingIdea": "Use space vacated by spring spinach while the growing season is long.",
+   "guideCrop": "Beans, lima",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/lima_bean/packet-512.jpg",
+     "plant": "assets/garden/lima_bean/plant-512.png",
+     "harvest": "assets/garden/lima_bean/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/lima_bean/packet-768.jpg",
+     "plant": "assets/garden/lima_bean/plant-768.png",
+     "harvest": "assets/garden/lima_bean/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "cowpea",
+   "name": "Black-eyed pea",
+   "latin": "Vigna unguiculata",
+   "group": "Beans & peas",
+   "season": "Warm",
+   "summary": "Heat-tolerant southern peas carry slender pods above trifoliate leaves.",
+   "taste": "Earthy and creamy with a distinctive dark eye.",
+   "harvest": "Jul\u2013Oct",
+   "harvestCue": "Pick plump pods for shelling or allow pods to dry for storage.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-20",
+      "07-20"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "05-10",
+      "08-01"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "05-01",
+      "08-10"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "3-4 in",
+    "betweenRows": "24-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Cowpea curculio",
+    "aphids",
+    "stink bugs"
+   ],
+   "methods": [
+    "Bush rows",
+    "low trellis for runners",
+    "raised beds"
+   ],
+   "growingTip": "Choose a compact variety for shorter rows and give trailing types space.",
+   "plantingIdea": "Plant after a cool-season salad bed finishes.",
+   "guideCrop": "Peas, southern",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/cowpea/packet-512.jpg",
+     "plant": "assets/garden/cowpea/plant-512.png",
+     "harvest": "assets/garden/cowpea/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/cowpea/packet-768.jpg",
+     "plant": "assets/garden/cowpea/plant-768.png",
+     "harvest": "assets/garden/cowpea/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "garden_pea",
+   "name": "Garden pea",
+   "latin": "Pisum sativum",
+   "group": "Beans & peas",
+   "season": "Cool",
+   "summary": "Cool-weather vines climb by tendrils and produce plump shelling peas.",
+   "taste": "Sweet, fresh and lightly starchy.",
+   "harvest": "May\u2013Jun",
+   "harvestCue": "Shell full green pods promptly, before they turn dull and tough.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-10",
+      "04-10"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "03-01",
+      "04-01"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "02-20",
+      "04-01"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "2-3 in",
+    "betweenRows": "12-30 in"
+   },
+   "succession": false,
+   "pests": [
+    "Pea aphid",
+    "cutworms",
+    "slugs"
+   ],
+   "methods": [
+    "Netting",
+    "pea brush",
+    "low wire fence"
+   ],
+   "growingTip": "Sow into workable spring soil. Use fine support the tendrils can grasp.",
+   "plantingIdea": "Reuse the trellis for summer cucumbers once pea vines fade.",
+   "guideCrop": "Peas, garden",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/garden_pea/packet-512.jpg",
+     "plant": "assets/garden/garden_pea/plant-512.png",
+     "harvest": "assets/garden/garden_pea/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/garden_pea/packet-768.jpg",
+     "plant": "assets/garden/garden_pea/plant-768.png",
+     "harvest": "assets/garden/garden_pea/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "sweet_corn",
+   "name": "Sweet corn",
+   "latin": "Zea mays",
+   "group": "Grain",
+   "season": "Warm",
+   "summary": "Wind moves pollen from tassels onto silks, each connected to a developing kernel.",
+   "taste": "Sweet, juicy and milky at picking stage.",
+   "harvest": "Jul\u2013Sep",
+   "harvestCue": "Pick when silks brown and a pressed kernel releases milky juice.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "04-20",
+      "07-10"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "04-10",
+      "07-20"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "04-01",
+      "08-01"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "6-12 in",
+    "betweenRows": "24-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Corn earworm",
+    "European corn borer",
+    "raccoons"
+   ],
+   "methods": [
+    "Blocks of short rows",
+    "in-ground beds"
+   ],
+   "growingTip": "Plant several short rows together for pollination. Match maturity and sweet corn type within a block.",
+   "plantingIdea": "In a Three Sisters planting, use sturdy corn and delay climbing beans until stalks are established.",
+   "guideCrop": "Corn, sweet",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/sweet_corn/packet-512.jpg",
+     "plant": "assets/garden/sweet_corn/plant-512.png",
+     "harvest": "assets/garden/sweet_corn/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/sweet_corn/packet-768.jpg",
+     "plant": "assets/garden/sweet_corn/plant-768.png",
+     "harvest": "assets/garden/sweet_corn/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "carrot",
+   "name": "Carrot",
+   "latin": "Daucus carota",
+   "group": "Roots, stems & tubers",
+   "season": "Cool",
+   "summary": "Feathery foliage rises from a long storage root that develops underground.",
+   "taste": "Sweet and crisp, more concentrated after roasting.",
+   "harvest": "May\u2013Jul and Sep\u2013Nov",
+   "harvestCue": "Pull a test root once the shoulder reaches the size expected for the variety.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-20",
+      "05-01"
+     ],
+     "fall": [
+      "07-10",
+      "08-01"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-10",
+      "04-20"
+     ],
+     "fall": [
+      "07-10",
+      "08-20"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-01",
+      "04-10"
+     ],
+     "fall": [
+      "07-20",
+      "09-01"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "Thin to 1.5-2 in",
+    "betweenRows": "6-12 in"
+   },
+   "succession": false,
+   "pests": [
+    "Carrot rust fly",
+    "wireworms",
+    "root-knot nematodes"
+   ],
+   "methods": [
+    "Deep raised bed",
+    "loose rows",
+    "tall bucket"
+   ],
+   "growingTip": "Direct sow into loose stone-free soil and keep the surface moist until emergence.",
+   "plantingIdea": "Sow a few radishes to mark a slow carrot row. Remove them early.",
+   "guideCrop": "Carrots",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/carrot/packet-512.jpg",
+     "plant": "assets/garden/carrot/plant-512.png",
+     "harvest": "assets/garden/carrot/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/carrot/packet-768.jpg",
+     "plant": "assets/garden/carrot/plant-768.png",
+     "harvest": "assets/garden/carrot/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "beet",
+   "name": "Beet",
+   "latin": "Beta vulgaris",
+   "group": "Roots, stems & tubers",
+   "season": "Cool",
+   "summary": "Rounded red roots and edible veined greens give two different harvests.",
+   "taste": "Sweet and earthy roots with savory greens.",
+   "harvest": "May\u2013Jul and Oct\u2013Nov",
+   "harvestCue": "Lift while the roots are tender and about the size of a golf ball or larger.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-20",
+      "05-01"
+     ],
+     "fall": [
+      "08-01",
+      "09-01"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-10",
+      "05-01"
+     ],
+     "fall": [
+      "08-10",
+      "09-10"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-01",
+      "04-20"
+     ],
+     "fall": [
+      "08-10",
+      "09-20"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "2-3 in",
+    "betweenRows": "12-18 in"
+   },
+   "succession": false,
+   "pests": [
+    "Leafminers",
+    "flea beetles",
+    "aphids"
+   ],
+   "methods": [
+    "Raised bed",
+    "rows",
+    "deep window box"
+   ],
+   "growingTip": "Thin multigerm seedlings so each root has room to swell.",
+   "plantingIdea": "Pair with early leaf lettuce on the edge of a bed.",
+   "guideCrop": "Beets",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/beet/packet-512.jpg",
+     "plant": "assets/garden/beet/plant-512.png",
+     "harvest": "assets/garden/beet/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/beet/packet-768.jpg",
+     "plant": "assets/garden/beet/plant-768.png",
+     "harvest": "assets/garden/beet/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "radish",
+   "name": "Spring radish",
+   "latin": "Raphanus sativus",
+   "group": "Roots, stems & tubers",
+   "season": "Cool",
+   "summary": "These quick-growing scarlet roots need only a short spell of cool weather.",
+   "taste": "Juicy and peppery, sometimes hotter under stress.",
+   "harvest": "Mar\u2013May and Sep\u2013Nov",
+   "harvestCue": "Check shoulders frequently and pull before the center turns pithy.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-10",
+      "05-20"
+     ],
+     "fall": [
+      "08-10",
+      "10-01"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-01",
+      "05-01"
+     ],
+     "fall": [
+      "08-20",
+      "10-01"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "02-20",
+      "04-20"
+     ],
+     "fall": [
+      "09-01",
+      "10-10"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "3/4-1 in",
+    "betweenRows": "6-12 in"
+   },
+   "succession": true,
+   "pests": [
+    "Flea beetles",
+    "cabbage root maggot",
+    "slugs"
+   ],
+   "methods": [
+    "Window box",
+    "short rows",
+    "garden edging"
+   ],
+   "growingTip": "Direct sow small batches and keep moisture consistent.",
+   "plantingIdea": "Mark rows of slow-germinating carrots with a few radishes.",
+   "guideCrop": "Radish",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/radish/packet-512.jpg",
+     "plant": "assets/garden/radish/plant-512.png",
+     "harvest": "assets/garden/radish/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/radish/packet-768.jpg",
+     "plant": "assets/garden/radish/plant-768.png",
+     "harvest": "assets/garden/radish/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "turnip",
+   "name": "Purple-top turnip",
+   "latin": "Brassica rapa",
+   "group": "Roots, stems & tubers",
+   "season": "Cool",
+   "summary": "The exposed shoulder develops purple coloring above a white storage root.",
+   "taste": "Mild and sweet when young, sharper when mature.",
+   "harvest": "May\u2013Jun and Sep\u2013Nov",
+   "harvestCue": "Pull small tender roots or take a few outer greens at a time.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-20",
+      "05-01"
+     ],
+     "fall": [
+      "08-01",
+      "09-10"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-10",
+      "05-01"
+     ],
+     "fall": [
+      "08-10",
+      "09-20"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-01",
+      "04-10"
+     ],
+     "fall": [
+      "08-20",
+      "09-20"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "2-3 in",
+    "betweenRows": "12-24 in"
+   },
+   "succession": true,
+   "pests": [
+    "Flea beetles",
+    "cabbage root maggot",
+    "aphids"
+   ],
+   "methods": [
+    "Rows",
+    "raised bed",
+    "deep tubs"
+   ],
+   "growingTip": "Thin seedlings early and water during dry spells to keep roots tender.",
+   "plantingIdea": "Use a cleared summer bean row for a fall planting.",
+   "guideCrop": "Turnips",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/turnip/packet-512.jpg",
+     "plant": "assets/garden/turnip/plant-512.png",
+     "harvest": "assets/garden/turnip/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/turnip/packet-768.jpg",
+     "plant": "assets/garden/turnip/plant-768.png",
+     "harvest": "assets/garden/turnip/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "rutabaga",
+   "name": "Rutabaga",
+   "latin": "Brassica napus",
+   "group": "Roots, stems & tubers",
+   "season": "Cool",
+   "summary": "A long-season autumn root with a buff base and broad purple shoulder.",
+   "taste": "Dense, gently sweet and more mellow after cooking.",
+   "harvest": "Oct\u2013Nov",
+   "harvestCue": "Lift firm roots in fall, preferably after some cool nights.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": null,
+     "fall": [
+      "07-20",
+      "08-10"
+     ]
+    },
+    "7a": {
+     "spring": null,
+     "fall": [
+      "08-01",
+      "08-20"
+     ]
+    },
+    "7b": {
+     "spring": null,
+     "fall": [
+      "08-10",
+      "09-01"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "3-6 in",
+    "betweenRows": "12-30 in"
+   },
+   "succession": false,
+   "pests": [
+    "Cabbage root maggot",
+    "flea beetles",
+    "aphids"
+   ],
+   "methods": [
+    "Deep bed",
+    "open rows"
+   ],
+   "growingTip": "Sow early enough for the larger roots to fill out before winter.",
+   "plantingIdea": "Plan a row after garlic is harvested.",
+   "guideCrop": "Rutabaga",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/rutabaga/packet-512.jpg",
+     "plant": "assets/garden/rutabaga/plant-512.png",
+     "harvest": "assets/garden/rutabaga/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/rutabaga/packet-768.jpg",
+     "plant": "assets/garden/rutabaga/plant-768.png",
+     "harvest": "assets/garden/rutabaga/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "kohlrabi",
+   "name": "Kohlrabi",
+   "latin": "Brassica oleracea",
+   "group": "Roots, stems & tubers",
+   "season": "Cool",
+   "summary": "Leaf stalks radiate from a swollen stem that grows above the soil.",
+   "taste": "Juicy and crisp, like a sweet broccoli stem.",
+   "harvest": "May\u2013Jun and Oct\u2013Nov",
+   "harvestCue": "Cut young stems at the soil line before they become fibrous.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-20",
+      "05-01"
+     ],
+     "fall": [
+      "07-20",
+      "09-01"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-10",
+      "04-20"
+     ],
+     "fall": [
+      "08-10",
+      "09-10"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-01",
+      "04-10"
+     ],
+     "fall": [
+      "08-20",
+      "09-20"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "4-6 in",
+    "betweenRows": "12-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Cabbageworm",
+    "flea beetles",
+    "cabbage aphid"
+   ],
+   "methods": [
+    "Raised bed",
+    "rows",
+    "wide container"
+   ],
+   "growingTip": "Keep the swollen stem above ground. Thin before bulbs crowd each other.",
+   "plantingIdea": "Tuck quick baby lettuce between young plants.",
+   "guideCrop": "Kohlrabi",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/kohlrabi/packet-512.jpg",
+     "plant": "assets/garden/kohlrabi/plant-512.png",
+     "harvest": "assets/garden/kohlrabi/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/kohlrabi/packet-768.jpg",
+     "plant": "assets/garden/kohlrabi/plant-768.png",
+     "harvest": "assets/garden/kohlrabi/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "potato",
+   "name": "Potato",
+   "latin": "Solanum tuberosum",
+   "group": "Roots, stems & tubers",
+   "season": "Cool",
+   "summary": "Leafy plants produce underground tubers along buried shoots.",
+   "taste": "Ranges from creamy and waxy to fluffy and floury.",
+   "harvest": "Jun\u2013Sep",
+   "harvestCue": "Dig new potatoes gently or wait for foliage to die back for storage potatoes.",
+   "plantingMaterial": "Seed potatoes",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-20",
+      "06-01"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "03-10",
+      "05-20"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "03-01",
+      "05-10"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "10-18 in",
+    "betweenRows": "24-42 in"
+   },
+   "succession": false,
+   "pests": [
+    "Colorado potato beetle",
+    "potato leafhopper",
+    "wireworms"
+   ],
+   "methods": [
+    "Hilled rows",
+    "deep grow bags",
+    "large tubs"
+   ],
+   "growingTip": "Plant certified seed potatoes and cover developing tubers to exclude light.",
+   "plantingIdea": "Sow a fall salad crop after lifting early potatoes.",
+   "guideCrop": "Potatoes",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/potato/packet-512.jpg",
+     "plant": "assets/garden/potato/plant-512.png",
+     "harvest": "assets/garden/potato/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/potato/packet-768.jpg",
+     "plant": "assets/garden/potato/plant-768.png",
+     "harvest": "assets/garden/potato/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "sweet_potato",
+   "name": "Sweet potato",
+   "latin": "Ipomoea batatas",
+   "group": "Roots, stems & tubers",
+   "season": "Warm",
+   "summary": "A warm-season vine spreads over the soil while the storage roots enlarge below.",
+   "taste": "Sweet and moist with a caramel-like flavor after baking.",
+   "harvest": "Sep\u2013Oct",
+   "harvestCue": "Dig before frost and handle the skins gently.",
+   "plantingMaterial": "Rooted slips",
+   "planting": {
+    "6b": {
+     "spring": [
+      "05-15",
+      "07-01"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "05-01",
+      "07-10"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "05-01",
+      "07-20"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "9-12 in",
+    "betweenRows": "30-48 in"
+   },
+   "succession": false,
+   "pests": [
+    "Wireworms",
+    "white grubs",
+    "voles"
+   ],
+   "methods": [
+    "Raised ridges",
+    "large grow bags",
+    "broad beds"
+   ],
+   "growingTip": "Set rooted slips in warm loose soil. Give the vines a clear path to spread.",
+   "plantingIdea": "Plant after early spring greens and keep the runners away from small seedlings.",
+   "guideCrop": "Sweet potatoes",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/sweet_potato/packet-512.jpg",
+     "plant": "assets/garden/sweet_potato/plant-512.png",
+     "harvest": "assets/garden/sweet_potato/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/sweet_potato/packet-768.jpg",
+     "plant": "assets/garden/sweet_potato/plant-768.png",
+     "harvest": "assets/garden/sweet_potato/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "garlic",
+   "name": "Hardneck garlic",
+   "latin": "Allium sativum",
+   "group": "Alliums",
+   "season": "Overwintering",
+   "summary": "Overwintered cloves form divided bulbs and hardneck plants produce curled scapes.",
+   "taste": "Pungent raw, mellow and sweet roasted.",
+   "harvest": "Jun\u2013Jul next year",
+   "harvestCue": "Dig a sample bulb when lower leaves have browned but upper leaves are green.",
+   "plantingMaterial": "Individual cloves",
+   "planting": {
+    "6b": {
+     "spring": null,
+     "fall": [
+      "09-01",
+      "10-01"
+     ]
+    },
+    "7a": {
+     "spring": null,
+     "fall": [
+      "10-01",
+      "10-30"
+     ]
+    },
+    "7b": {
+     "spring": null,
+     "fall": [
+      "10-01",
+      "10-30"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "4 in",
+    "betweenRows": "12 in"
+   },
+   "succession": false,
+   "pests": [
+    "Allium leafminer",
+    "onion thrips",
+    "bulb mites"
+   ],
+   "methods": [
+    "Mulched rows",
+    "well-drained raised bed"
+   ],
+   "growingTip": "Plant individual cloves pointed end up in fall. Cut young scapes for a second harvest.",
+   "plantingIdea": "Follow the early summer harvest with fall carrots.",
+   "guideCrop": "Garlic",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/garlic/packet-512.jpg",
+     "plant": "assets/garden/garlic/plant-512.png",
+     "harvest": "assets/garden/garlic/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/garlic/packet-768.jpg",
+     "plant": "assets/garden/garlic/plant-768.png",
+     "harvest": "assets/garden/garlic/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "onion",
+   "name": "Bulb onion",
+   "latin": "Allium cepa",
+   "group": "Alliums",
+   "season": "Cool",
+   "summary": "Layered bulbs swell as days lengthen, with a dry protective outer skin.",
+   "taste": "Sharp and juicy when fresh, increasingly sweet with slow cooking.",
+   "harvest": "Jun\u2013Aug",
+   "harvestCue": "Lift mature onions after most tops naturally bend over and dry.",
+   "plantingMaterial": "Sets or transplants",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-10",
+      "05-10"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "03-01",
+      "05-01"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "02-20",
+      "04-20"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "2-4 in",
+    "betweenRows": "12-18 in"
+   },
+   "succession": false,
+   "pests": [
+    "Onion thrips",
+    "onion maggot",
+    "allium leafminer"
+   ],
+   "methods": [
+    "Rows",
+    "raised beds",
+    "wide planters"
+   ],
+   "growingTip": "Use sets or transplants of a day-length class suited to local latitude.",
+   "plantingIdea": "Use the open space between young plants for early lettuce.",
+   "guideCrop": "Onion (bulbing)",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/onion/packet-512.jpg",
+     "plant": "assets/garden/onion/plant-512.png",
+     "harvest": "assets/garden/onion/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/onion/packet-768.jpg",
+     "plant": "assets/garden/onion/plant-768.png",
+     "harvest": "assets/garden/onion/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "leek",
+   "name": "Leek",
+   "latin": "Allium ampeloprasum",
+   "group": "Alliums",
+   "season": "Cool",
+   "summary": "Flat blue-green leaves overlap to form a long pale shank.",
+   "taste": "Delicate onion flavor with a soft texture after cooking.",
+   "harvest": "Jul\u2013Dec",
+   "harvestCue": "Lift individual thickened shanks as needed.",
+   "plantingMaterial": "Transplants",
+   "planting": {
+    "6b": {
+     "spring": [
+      "04-01",
+      "05-01"
+     ],
+     "fall": [
+      "07-10",
+      "08-20"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-20",
+      "04-20"
+     ],
+     "fall": [
+      "04-20",
+      "07-01"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-10",
+      "04-10"
+     ],
+     "fall": [
+      "04-10",
+      "07-01"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "4-6 in",
+    "betweenRows": "12-30 in"
+   },
+   "succession": false,
+   "pests": [
+    "Allium leafminer",
+    "onion thrips",
+    "onion maggot"
+   ],
+   "methods": [
+    "Trenches",
+    "deep planters",
+    "raised beds"
+   ],
+   "growingTip": "Gradually draw soil around the shank while keeping it out of the leaf fan.",
+   "plantingIdea": "Grow short salad rows beside the trench before hilling.",
+   "guideCrop": "Leeks",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/leek/packet-512.jpg",
+     "plant": "assets/garden/leek/plant-512.png",
+     "harvest": "assets/garden/leek/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/leek/packet-768.jpg",
+     "plant": "assets/garden/leek/plant-768.png",
+     "harvest": "assets/garden/leek/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "asparagus",
+   "name": "Asparagus",
+   "latin": "Asparagus officinalis",
+   "group": "Perennial vegetables",
+   "season": "Perennial",
+   "summary": "Perennial crowns send up spring spears that develop into tall ferny stems.",
+   "taste": "Fresh and grassy with a nutty sweetness.",
+   "harvest": "Apr\u2013Jun once established",
+   "harvestCue": "Allow establishment for two seasons before light cutting. Leave later shoots to fern out.",
+   "plantingMaterial": "Crowns",
+   "planting": {
+    "6b": {
+     "spring": [
+      "04-01",
+      "05-01"
+     ],
+     "fall": null
+    },
+    "7a": {
+     "spring": [
+      "03-20",
+      "04-20"
+     ],
+     "fall": null
+    },
+    "7b": {
+     "spring": [
+      "03-10",
+      "04-10"
+     ],
+     "fall": null
+    }
+   },
+   "spacing": {
+    "inRow": "12-18 in",
+    "betweenRows": "36-48 in"
+   },
+   "succession": false,
+   "pests": [
+    "Asparagus beetles",
+    "cutworms",
+    "slugs"
+   ],
+   "methods": [
+    "Permanent bed",
+    "broad perennial row"
+   ],
+   "growingTip": "Give crowns a long-term site with excellent drainage and room for summer foliage.",
+   "plantingIdea": "Keep annual digging away from crowns. Put nearby annuals in a separate bed.",
+   "guideCrop": "Asparagus",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/asparagus/packet-512.jpg",
+     "plant": "assets/garden/asparagus/plant-512.png",
+     "harvest": "assets/garden/asparagus/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/asparagus/packet-768.jpg",
+     "plant": "assets/garden/asparagus/plant-768.png",
+     "harvest": "assets/garden/asparagus/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "latin": "Brassica oleracea",
+   "group": "Cabbage family",
+   "season": "Cool",
+   "summary": "A tight green flower head forms above waxy leaves. Some varieties continue with smaller side shoots.",
+   "taste": "Green and mildly sulfurous, sweeter in cool weather.",
+   "harvest": "May\u2013Jun and Oct\u2013Nov",
+   "harvestCue": "Cut while buds are tight and before yellow flowers open.",
+   "plantingMaterial": "Transplants",
+   "planting": {
+    "6b": {
+     "spring": [
+      "04-01",
+      "05-10"
+     ],
+     "fall": [
+      "07-20",
+      "08-20"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-20",
+      "05-01"
+     ],
+     "fall": [
+      "08-01",
+      "09-01"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-10",
+      "04-20"
+     ],
+     "fall": [
+      "08-10",
+      "09-10"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "12-24 in",
+    "betweenRows": "18-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Imported cabbageworm",
+    "cabbage looper",
+    "cabbage aphid"
+   ],
+   "methods": [
+    "Raised bed",
+    "rows",
+    "deep container"
+   ],
+   "growingTip": "Leave the plant in place after the first cut for side shoots if the cultivar produces them.",
+   "plantingIdea": "Plant lettuce around young transplants and clear it before heading.",
+   "guideCrop": "Broccoli",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/broccoli/packet-512.jpg",
+     "plant": "assets/garden/broccoli/plant-512.png",
+     "harvest": "assets/garden/broccoli/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/broccoli/packet-768.jpg",
+     "plant": "assets/garden/broccoli/plant-768.png",
+     "harvest": "assets/garden/broccoli/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "cauliflower",
+   "name": "Cauliflower",
+   "latin": "Brassica oleracea",
+   "group": "Cabbage family",
+   "season": "Cool",
+   "summary": "Overlapping leaves shelter a dense white curd of undeveloped flower tissue.",
+   "taste": "Mild, nutty and slightly sweet when browned.",
+   "harvest": "May\u2013Jun and Oct\u2013Nov",
+   "harvestCue": "Cut a firm compact head before the curd loosens.",
+   "plantingMaterial": "Transplants",
+   "planting": {
+    "6b": {
+     "spring": [
+      "04-01",
+      "04-20"
+     ],
+     "fall": [
+      "07-10",
+      "08-10"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-10",
+      "04-10"
+     ],
+     "fall": [
+      "08-01",
+      "08-20"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-10",
+      "04-01"
+     ],
+     "fall": [
+      "08-10",
+      "09-01"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "12-24 in",
+    "betweenRows": "24-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Cabbage looper",
+    "imported cabbageworm",
+    "diamondback moth"
+   ],
+   "methods": [
+    "Raised bed",
+    "wide rows"
+   ],
+   "growingTip": "Keep growth steady. Fold outer leaves over exposed heads on white varieties that need blanching.",
+   "plantingIdea": "Try an early radish border and remove it as leaves expand.",
+   "guideCrop": "Cauliflower",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/cauliflower/packet-512.jpg",
+     "plant": "assets/garden/cauliflower/plant-512.png",
+     "harvest": "assets/garden/cauliflower/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/cauliflower/packet-768.jpg",
+     "plant": "assets/garden/cauliflower/plant-768.png",
+     "harvest": "assets/garden/cauliflower/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "cabbage",
+   "name": "Green cabbage",
+   "latin": "Brassica oleracea",
+   "group": "Cabbage family",
+   "season": "Cool",
+   "summary": "Overlapping leaves close into a dense round head.",
+   "taste": "Crunchy, faintly peppery and sweet in cooler weather.",
+   "harvest": "May\u2013Jul and Oct\u2013Nov",
+   "harvestCue": "Cut firm heads before prolonged wet weather causes splitting.",
+   "plantingMaterial": "Transplants",
+   "planting": {
+    "6b": {
+     "spring": [
+      "04-01",
+      "05-10"
+     ],
+     "fall": [
+      "07-20",
+      "08-20"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-20",
+      "05-01"
+     ],
+     "fall": [
+      "08-01",
+      "09-01"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-10",
+      "04-20"
+     ],
+     "fall": [
+      "08-10",
+      "09-10"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "12-18 in",
+    "betweenRows": "18-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Imported cabbageworm",
+    "cabbage looper",
+    "cabbage aphid"
+   ],
+   "methods": [
+    "Open rows",
+    "raised beds",
+    "large tubs"
+   ],
+   "growingTip": "Keep the soil evenly moist as heads form and allow for the full width of wrapper leaves.",
+   "plantingIdea": "Use the gap between wide rows for a brief early spinach crop.",
+   "guideCrop": "Cabbage",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/cabbage/packet-512.jpg",
+     "plant": "assets/garden/cabbage/plant-512.png",
+     "harvest": "assets/garden/cabbage/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/cabbage/packet-768.jpg",
+     "plant": "assets/garden/cabbage/plant-768.png",
+     "harvest": "assets/garden/cabbage/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "napa_cabbage",
+   "name": "Napa cabbage",
+   "latin": "Brassica rapa",
+   "group": "Cabbage family",
+   "season": "Cool",
+   "summary": "Upright crinkled leaves with thick white ribs wrap into an elongated head.",
+   "taste": "Mild and juicy with tender leaves and crunchy ribs.",
+   "harvest": "May\u2013Jun and Oct\u2013Nov",
+   "harvestCue": "Cut at the base when the head feels firm.",
+   "plantingMaterial": "Transplants",
+   "planting": {
+    "6b": {
+     "spring": [
+      "04-01",
+      "05-10"
+     ],
+     "fall": [
+      "07-20",
+      "08-20"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-20",
+      "05-01"
+     ],
+     "fall": [
+      "08-01",
+      "09-01"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-10",
+      "04-20"
+     ],
+     "fall": [
+      "08-10",
+      "09-10"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "4-30 in",
+    "betweenRows": "18-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Flea beetles",
+    "slugs",
+    "diamondback moth"
+   ],
+   "methods": [
+    "Raised bed",
+    "moist rows",
+    "insect netting"
+   ],
+   "growingTip": "Favor a fall crop if spring plants tend to bolt. Keep the developing head cool.",
+   "plantingIdea": "Use space left by early potatoes.",
+   "guideCrop": "Cabbage, Chinese",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/napa_cabbage/packet-512.jpg",
+     "plant": "assets/garden/napa_cabbage/plant-512.png",
+     "harvest": "assets/garden/napa_cabbage/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/napa_cabbage/packet-768.jpg",
+     "plant": "assets/garden/napa_cabbage/plant-768.png",
+     "harvest": "assets/garden/napa_cabbage/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "brussels_sprouts",
+   "name": "Brussels sprouts",
+   "latin": "Brassica oleracea",
+   "group": "Cabbage family",
+   "season": "Cool",
+   "summary": "Small leafy buds develop along a thick upright stem from the bottom upward.",
+   "taste": "Nutty and sweet after cool weather, sharper when overcooked.",
+   "harvest": "Oct\u2013Dec",
+   "harvestCue": "Twist off firm lower sprouts first and leave upper buds to develop.",
+   "plantingMaterial": "Transplants",
+   "planting": {
+    "6b": {
+     "spring": null,
+     "fall": [
+      "07-20",
+      "08-01"
+     ]
+    },
+    "7a": {
+     "spring": null,
+     "fall": [
+      "08-01",
+      "08-10"
+     ]
+    },
+    "7b": {
+     "spring": null,
+     "fall": [
+      "08-10",
+      "08-20"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "18-24 in",
+    "betweenRows": "30-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Cabbage aphid",
+    "cabbage looper",
+    "imported cabbageworm"
+   ],
+   "methods": [
+    "Staked rows",
+    "raised bed"
+   ],
+   "growingTip": "Choose transplants suited to the remaining season and brace tall plants on windy sites.",
+   "plantingIdea": "Use a row vacated by spring peas.",
+   "guideCrop": "Brussels sprouts",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/brussels_sprouts/packet-512.jpg",
+     "plant": "assets/garden/brussels_sprouts/plant-512.png",
+     "harvest": "assets/garden/brussels_sprouts/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/brussels_sprouts/packet-768.jpg",
+     "plant": "assets/garden/brussels_sprouts/plant-768.png",
+     "harvest": "assets/garden/brussels_sprouts/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "kale",
+   "name": "Curly kale",
+   "latin": "Brassica oleracea",
+   "group": "Cabbage family",
+   "season": "Cool",
+   "summary": "Ruffled leaves form a loose upright rosette that keeps producing from the center.",
+   "taste": "Earthy and slightly bitter, often sweeter after a light frost.",
+   "harvest": "Apr\u2013Jun and Sep\u2013Dec",
+   "harvestCue": "Snap off lower leaves without damaging the growing point.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-10",
+      "05-01"
+     ],
+     "fall": [
+      "07-10",
+      "09-01"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-01",
+      "04-20"
+     ],
+     "fall": [
+      "08-01",
+      "09-10"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "02-20",
+      "04-10"
+     ],
+     "fall": [
+      "08-10",
+      "09-20"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "12-24 in",
+    "betweenRows": "18-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Cabbage aphid",
+    "imported cabbageworm",
+    "harlequin bug"
+   ],
+   "methods": [
+    "Bed",
+    "deep container",
+    "low tunnel"
+   ],
+   "growingTip": "Leave central leaves intact for repeat harvests and inspect curled undersides.",
+   "plantingIdea": "Pair with short rows of baby lettuce in cool weather.",
+   "guideCrop": "Collards, kale",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/kale/packet-512.jpg",
+     "plant": "assets/garden/kale/plant-512.png",
+     "harvest": "assets/garden/kale/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/kale/packet-768.jpg",
+     "plant": "assets/garden/kale/plant-768.png",
+     "harvest": "assets/garden/kale/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "collards",
+   "name": "Collard greens",
+   "latin": "Brassica oleracea",
+   "group": "Cabbage family",
+   "season": "Cool",
+   "summary": "Broad smooth leaves grow on sturdy stems without forming a head.",
+   "taste": "Robust, earthy and pleasantly bitter.",
+   "harvest": "May\u2013Jul and Sep\u2013Dec",
+   "harvestCue": "Take mature outer leaves while the center continues growing.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-10",
+      "05-01"
+     ],
+     "fall": [
+      "07-10",
+      "09-01"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-01",
+      "04-20"
+     ],
+     "fall": [
+      "08-01",
+      "09-10"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "02-20",
+      "04-10"
+     ],
+     "fall": [
+      "08-10",
+      "09-20"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "12-24 in",
+    "betweenRows": "18-36 in"
+   },
+   "succession": false,
+   "pests": [
+    "Harlequin bug",
+    "cabbage looper",
+    "imported cabbageworm"
+   ],
+   "methods": [
+    "Wide rows",
+    "raised bed",
+    "large pot"
+   ],
+   "growingTip": "Allow room for mature leaves and protect fall crops from browsing.",
+   "plantingIdea": "Follow summer bush beans with transplanted collards.",
+   "guideCrop": "Collards, kale",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/collards/packet-512.jpg",
+     "plant": "assets/garden/collards/plant-512.png",
+     "harvest": "assets/garden/collards/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/collards/packet-768.jpg",
+     "plant": "assets/garden/collards/plant-768.png",
+     "harvest": "assets/garden/collards/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "swiss_chard",
+   "name": "Swiss chard",
+   "latin": "Beta vulgaris",
+   "group": "Leafy greens",
+   "season": "Cool",
+   "summary": "Bright stalks hold broad wrinkled leaves that tolerate summer better than spinach.",
+   "taste": "Mildly earthy with tender leaves and crisp ribs.",
+   "harvest": "May\u2013Nov",
+   "harvestCue": "Cut outer leaves low and keep the central crown intact.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-20",
+      "05-10"
+     ],
+     "fall": [
+      "07-10",
+      "09-01"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-10",
+      "05-01"
+     ],
+     "fall": [
+      "08-01",
+      "09-10"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-01",
+      "04-20"
+     ],
+     "fall": [
+      "08-10",
+      "09-20"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "6-12 in",
+    "betweenRows": "18-30 in"
+   },
+   "succession": false,
+   "pests": [
+    "Leafminers",
+    "aphids",
+    "slugs"
+   ],
+   "methods": [
+    "Edible border",
+    "raised bed",
+    "planter"
+   ],
+   "growingTip": "Thin clusters of seedlings and harvest regularly to encourage tender regrowth.",
+   "plantingIdea": "Edge the row with early radishes.",
+   "guideCrop": "Chard, Swiss",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/swiss_chard/packet-512.jpg",
+     "plant": "assets/garden/swiss_chard/plant-512.png",
+     "harvest": "assets/garden/swiss_chard/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/swiss_chard/packet-768.jpg",
+     "plant": "assets/garden/swiss_chard/plant-768.png",
+     "harvest": "assets/garden/swiss_chard/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "baby_lettuce",
+   "name": "Baby leaf lettuce",
+   "latin": "Lactuca sativa",
+   "group": "Leafy greens",
+   "season": "Cool",
+   "summary": "Loose red oakleaf foliage can be harvested before a full head forms.",
+   "taste": "Tender, delicate and faintly nutty.",
+   "harvest": "Apr\u2013Jun and Sep\u2013Nov",
+   "harvestCue": "Snip above the crown when leaves are a few inches tall.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "04-01",
+      "05-20"
+     ],
+     "fall": [
+      "08-10",
+      "09-20"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-20",
+      "05-10"
+     ],
+     "fall": [
+      "08-20",
+      "10-01"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-10",
+      "05-01"
+     ],
+     "fall": [
+      "09-01",
+      "10-20"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "0.2-0.4 in",
+    "betweenRows": "6-12 in"
+   },
+   "succession": true,
+   "pests": [
+    "Slugs",
+    "aphids",
+    "cutworms"
+   ],
+   "methods": [
+    "Salad table",
+    "shallow trough",
+    "window box"
+   ],
+   "growingTip": "Sow small sections regularly. Give afternoon shade as temperatures rise.",
+   "plantingIdea": "Use the temporary space between young tomato plants.",
+   "guideCrop": "Lettuce, baby salad",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/baby_lettuce/packet-512.jpg",
+     "plant": "assets/garden/baby_lettuce/plant-512.png",
+     "harvest": "assets/garden/baby_lettuce/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/baby_lettuce/packet-768.jpg",
+     "plant": "assets/garden/baby_lettuce/plant-768.png",
+     "harvest": "assets/garden/baby_lettuce/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "butterhead",
+   "name": "Butterhead lettuce",
+   "latin": "Lactuca sativa",
+   "group": "Leafy greens",
+   "season": "Cool",
+   "summary": "Soft cupped leaves wrap loosely around a pale heart.",
+   "taste": "Buttery and sweet with a gentle crunch.",
+   "harvest": "Apr\u2013Jun and Sep\u2013Nov",
+   "harvestCue": "Cut the head before a tall central flowering stem develops.",
+   "plantingMaterial": "Transplants",
+   "planting": {
+    "6b": {
+     "spring": [
+      "04-01",
+      "05-20"
+     ],
+     "fall": [
+      "07-20",
+      "09-10"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-20",
+      "05-10"
+     ],
+     "fall": [
+      "08-10",
+      "09-20"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "03-10",
+      "05-01"
+     ],
+     "fall": [
+      "08-20",
+      "10-01"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "6-10 in",
+    "betweenRows": "10-18 in"
+   },
+   "succession": true,
+   "pests": [
+    "Aphids",
+    "slugs",
+    "cutworms"
+   ],
+   "methods": [
+    "Wide planters",
+    "raised beds",
+    "cold frame"
+   ],
+   "growingTip": "Space for full-size heads and keep the roots cool with mulch.",
+   "plantingIdea": "Set beside an early pea trellis for partial shade.",
+   "guideCrop": "Lettuce, head",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/butterhead/packet-512.jpg",
+     "plant": "assets/garden/butterhead/plant-512.png",
+     "harvest": "assets/garden/butterhead/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/butterhead/packet-768.jpg",
+     "plant": "assets/garden/butterhead/plant-768.png",
+     "harvest": "assets/garden/butterhead/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "spinach",
+   "name": "Spinach",
+   "latin": "Spinacia oleracea",
+   "group": "Leafy greens",
+   "season": "Cool",
+   "summary": "Low rosettes of dark green leaves grow best in cool weather.",
+   "taste": "Fresh, mineral and slightly sweet.",
+   "harvest": "Apr\u2013Jun and Oct\u2013Nov",
+   "harvestCue": "Pick outer leaves or cut the rosette before bolting.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-10",
+      "04-20"
+     ],
+     "fall": [
+      "08-20",
+      "10-01"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-01",
+      "04-10"
+     ],
+     "fall": [
+      "09-01",
+      "10-10"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "02-10",
+      "04-01"
+     ],
+     "fall": [
+      "09-10",
+      "10-20"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "0.5-1 in thin to 4 in",
+    "betweenRows": "6-12 in"
+   },
+   "succession": true,
+   "pests": [
+    "Spinach leafminer",
+    "aphids",
+    "slugs"
+   ],
+   "methods": [
+    "Raised beds",
+    "troughs",
+    "cold frame"
+   ],
+   "growingTip": "Use successive cool-weather sowings. Summer heat favors premature flowering.",
+   "plantingIdea": "Harvest before warm-season beans need the bed.",
+   "guideCrop": "Spinach",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/spinach/packet-512.jpg",
+     "plant": "assets/garden/spinach/plant-512.png",
+     "harvest": "assets/garden/spinach/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/spinach/packet-768.jpg",
+     "plant": "assets/garden/spinach/plant-768.png",
+     "harvest": "assets/garden/spinach/harvest-768.png"
+    }
+   }
+  },
+  {
+   "id": "mustard_greens",
+   "name": "Mustard greens",
+   "latin": "Brassica juncea",
+   "group": "Leafy greens",
+   "season": "Cool",
+   "summary": "Fast-growing frilly leaves make an early spring or autumn cutting crop.",
+   "taste": "Peppery and sharp raw, milder cooked.",
+   "harvest": "Apr\u2013May and Sep\u2013Nov",
+   "harvestCue": "Pick small leaves for salad or larger leaves for cooking.",
+   "plantingMaterial": "Direct sow",
+   "planting": {
+    "6b": {
+     "spring": [
+      "03-10",
+      "05-01"
+     ],
+     "fall": [
+      "08-01",
+      "09-20"
+     ]
+    },
+    "7a": {
+     "spring": [
+      "03-01",
+      "04-20"
+     ],
+     "fall": [
+      "08-10",
+      "10-01"
+     ]
+    },
+    "7b": {
+     "spring": [
+      "02-20",
+      "04-10"
+     ],
+     "fall": [
+      "08-20",
+      "10-10"
+     ]
+    }
+   },
+   "spacing": {
+    "inRow": "Sow 1\u20132 in apart and thin to 6 in",
+    "betweenRows": "18\u201330 in"
+   },
+   "succession": true,
+   "pests": [
+    "Flea beetles",
+    "harlequin bug",
+    "cabbage aphid"
+   ],
+   "methods": [
+    "Rows",
+    "shallow tubs for baby leaves",
+    "low tunnels"
+   ],
+   "growingTip": "Sow in short runs and thin before leaves crowd one another.",
+   "plantingIdea": "Grow after summer cucumbers are cleared.",
+   "guideCrop": "Mustard",
+   "images": {
+    "512": {
+     "width": 512,
+     "height": 512,
+     "packet": "assets/garden/mustard_greens/packet-512.jpg",
+     "plant": "assets/garden/mustard_greens/plant-512.png",
+     "harvest": "assets/garden/mustard_greens/harvest-512.png"
+    },
+    "768": {
+     "width": 768,
+     "height": 1024,
+     "packet": "assets/garden/mustard_greens/packet-768.jpg",
+     "plant": "assets/garden/mustard_greens/plant-768.png",
+     "harvest": "assets/garden/mustard_greens/harvest-768.png"
+    }
+   }
+  }
+ ],
+ "format": "avioweave/garden-crop@1"
+}

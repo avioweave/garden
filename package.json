@@ -1,18 +1,32 @@
 {
   "name": "@avioweave/garden",
-  "version": "0.0.0",
-  "description": "AvioWeave Garden: cultivated ornamentals and food crops for three.js, planted in beds/rows/borders rather than scattered by habitat. Working codename, not yet confirmed. Part of the AvioWeave family.",
+  "version": "0.1.0",
+  "description": "AvioWeave Garden: cultivated food crops (40 real University Extension/USDA-sourced vegetable varieties for Warren County, Virginia, USDA zones 6b/7a/7b) planted in real beds and rows, with growth-stage visuals from @avioweave/plants' phenology engine. Part of the AvioWeave family.",
   "type": "module",
   "main": "src/index.js",
   "private": true,
+  "exports": {
+    ".": "./src/index.js",
+    "./crops.json": "./src/crops.json",
+    "./package.json": "./package.json"
+  },
   "files": [
     "src/",
+    "assets/",
     "README.md",
     "LICENSE"
   ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@avioweave/plants": "github:avioweave/plants#main"
+  },
   "peerDependencies": {
-    "three": ">=0.170.0",
-    "@avioweave/plants": "*"
+    "three": ">=0.170.0"
+  },
+  "devDependencies": {
+    "three": "0.187.0"
   },
   "keywords": [
     "avioweave",
@@ -20,8 +34,9 @@
     "threejs",
     "procedural",
     "garden",
-    "ornamentals",
     "vegetables",
+    "crops",
+    "phenology",
     "flight-simulator"
   ],
   "license": "MIT",

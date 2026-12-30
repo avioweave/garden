@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Garden: seed catalog</title>
+<meta name="description" content="Browse all 40 real AvioWeave Garden crops with their packet, plant and harvest artwork.">
+<link rel="icon" href="../brand/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../demo.css">
+</head>
+<body>
+<form class="bar" id="bar" onsubmit="return false">
+  <a class="home" href="https://avioweave.github.io/"><img src="../brand/avioweave-icon-rounded.svg" width="22" height="22" alt="AvioWeave"></a>
+  <a class="title" href="../index.html">AvioWeave Garden</a>
+  <nav><a href="index.html" aria-current="page">Catalog</a><a href="../planner/index.html">Bed planner</a></nav>
+  <input type="search" id="q" placeholder="Crop or Latin name" aria-label="Find a crop">
+  <label>Group <select id="group" aria-label="Crop group"></select></label>
+  <output id="count"></output>
+</form>
+<header class="intro">
+  <h1>Seed catalog</h1>
+  <p>The real packet, plant and harvest cutout artwork for all 40 crops in
+  <a href="https://github.com/avioweave/garden/blob/main/src/crops.json">crops.json</a> (Warren County, Virginia;
+  USDA zones 6b/7a/7b). Click a card to open it in the <a href="../planner/index.html">bed planner</a>.</p>
+  <p class="disclaimer">Planting windows, spacing, pests and harvest ranges are sourced from Virginia Cooperative
+  Extension, USDA and University of Maryland Extension &mdash; see the bottom of this page.</p>
+</header>
+<main id="main"><div class="grid" id="grid"></div></main>
+<footer id="sources">Loading sources&hellip;</footer>
+<script type="module">
+const res = await fetch('../src/crops.json');
+const data = await res.json();
+const crops = data.crops;
+
+const grid = document.getElementById('grid');
+const q = document.getElementById('q');
+const groupSel = document.getElementById('group');
+const count = document.getElementById('count');
+const sourcesEl = document.getElementById('sources');
+
+const groups = [...new Set(crops.map((c) => c.group))].sort();
+groupSel.innerHTML = '<option value="">All groups</option>' + groups.map((g) => `<option value="${g}">${g}</option>`).join('');
+
+// crops.json ships in this repo (not user input): building markup from its own fields is safe.
+for (const c of crops) {
+  const img512 = c.images['512'];
+  const a = document.createElement('a');
+  a.className = 'card';
+  a.href = `../planner/index.html#crop=${c.id}`;
+  a.dataset.search = (c.name + ' ' + c.latin + ' ' + c.group).toLowerCase();
+  a.dataset.group = c.group;
+  a.title = `Open ${c.name} in the bed planner`;
+  a.innerHTML = `
+    <div class="imgs">
+      <img src="../${img512.packet}" alt="${c.name} seed packet" loading="lazy">
+      <img src="../${img512.plant}" alt="${c.name} growing plant" loading="lazy">
+      <img src="../${img512.harvest}" alt="${c.name} at harvest" loading="lazy">
+    </div>
+    <h2>${c.name}</h2>
+    <div class="latin">${c.latin}</div>
+    <div class="meta">
+      <span class="badge">${c.group}</span>
+      <span class="badge season">${c.season}</span>
+      <span class="badge">Harvest ${c.harvest}</span>
+    </div>`;
+  grid.appendChild(a);
+}
+
+function applyFilter() {
+  const term = q.value.trim().toLowerCase();
+  const group = groupSel.value;
+  let shown = 0;
+  for (const card of grid.children) {
+    const ok = (!term || card.dataset.search.includes(term)) && (!group || card.dataset.group === group);
+    card.hidden = !ok;
+    if (ok) shown++;
+  }
+  count.textContent = `${shown} / ${crops.length} crops`;
+}
+q.addEventListener('input', applyFilter);
+groupSel.addEventListener('change', applyFilter);
+applyFilter();
+
+sourcesEl.innerHTML = 'Sources: ' + data.sources.map(([title, url]) => `<a href="${url}">${title}</a>`).join(' &middot; ');
+</script>
+</body>
+</html>

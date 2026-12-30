@@ -42,26 +42,53 @@ flags) with an unrelated, unsourced category of garden-center cultivars.
 
 ### What this repo builds on
 
-Reuses [AvioWeave Plants](https://github.com/avioweave/plants) as a dependency for the parts that genuinely
-transfer: the per-species date/zone/seed growth-stage engine (`plantState`, `phenology`, `climateShift`,
-`seedFromLocation`, `mulberry32`/`hash32`, `SEASONS`/`resolveDay`, wind sway) — a tomato plant or a rose bush
-still goes through budding, flowering, fruiting and dormancy on a calendar shaped by date and USDA zone, and
-there's no reason to reinvent that machinery. What's new here is everything about *placement* and *species
-data*: a bed/row/border layout system, planter/raised-bed/trellis/fence/mulch/path geometry, and a species table
-of cultivated ornamentals and food crops (a different sourcing problem: cultivar names, days-to-harvest, bloom
-color by variety — not USDA native-range data).
+Depends on [AvioWeave Plants](https://github.com/avioweave/plants) (a real `dependencies` entry, not just an
+aspiration) for the date/zone/seed machinery that genuinely transfers: `SEASONS`/`resolveDay`/`dayOfYear`/
+`parseDate` for calendar math, `climateShift`/`zoneValue`/`zoneName` for USDA-zone shifts, and
+`seedFromLocation`/`mulberry32`/`hash32` for deterministic per-plant placement jitter. **Not** reused:
+`plantState` itself. That function's phenology model (budding, flowering, fall color, seed release, winter
+dormancy forms) is built for perennial wildflowers going through a full year outdoors — an annual vegetable bed
+doesn't have a "fall color" or "winter rosette" phase, so forcing tomatoes or carrots through it would produce
+nonsense. Garden has its own `cropStage()` (`src/stage.js`) for the real packet &rarr; plant &rarr; harvest arc,
+built from the real sourced planting-window and harvest-month data, but it reuses Plants' date/zone/seed
+primitives rather than reinventing calendar math. What's new here: a bed/row layout system (`src/layout.js`)
+using each crop's real in-row/between-row spacing, and a species table of cultivated food crops sourced to
+University Extension and USDA data (not USDA PLANTS native-range data).
 
-### Open questions
+### Open questions (resolved)
 
-- Exact scope: ornamental garden beds only, or also food/vegetable gardens (tomato rows, raised veggie beds)?
-  Current lean: both, since the placement and structure problems (beds, rows, supports) are the same either way
-  — just different species tables.
-- How much of Plants' `species.json` schema to mirror vs. diverge from, given cultivars need different fields
-  (variety name, not native-range sourcing).
-- Whether bed/row layout should be hand-authored (a scene author places beds explicitly) or itself
-  seed-generated (a location seed picks a plausible garden layout) — leaning hand-authored first, since "a
-  person planted this" is the whole point, unlike Plants' habitat scatter.
+The blocker noted below in an earlier version of this README was stale: @avioweave/plants' `src/index.js`
+already exports everything this repo needs (confirmed directly against its source, not assumed) — **this repo
+was never actually blocked.** Scope is food crops for now (40 real Warren County, Virginia vegetable crops);
+ornamentals (roses, hostas, tulips) are a separate, not-yet-sourced species table for later. Bed/row layout is
+hand-authored (a scene author or the demo UI places beds explicitly), not itself seed-generated, matching "a
+person planted this" being the whole point.
+
+## Crop data
+
+`src/crops.json` is Lewis's real University Extension / USDA-sourced vegetable crop data for Warren County,
+Virginia (USDA zones 6b/7a/7b): 40 crops, each with real spring/fall planting-date windows per zone, real
+in-row/between-row spacing, succession-planting flags, pest-scouting lists, growing tips, companion-planting
+ideas and a packet/plant/harvest cutout image at 512px and 768px (`assets/garden/<crop>/`). Sources (see
+`crops.json`'s own `sources` array for the full list with URLs):
+
+- Virginia Cooperative Extension &bull; SPES-673 (planting windows, frost dates, spacing)
+- USDA &bull; Plant Hardiness Zone Map
+- Virginia Cooperative Extension &bull; home vegetable pest guide, container vegetable gardening
+- University of Maryland Extension &bull; succession planning/garden layout, garlic
+
+## Demo
+
+- **[Seed catalog](https://avioweave.github.io/garden/catalog/)** &mdash; all 40 crops with their real packet,
+  plant and harvest artwork; click a card to open it in the bed planner.
+- **[Garden bed planner](https://avioweave.github.io/garden/planner/)** &mdash; pick a USDA zone and a date,
+  lay out a bed with real crops, and see them rendered at their real growth stage for that day (packet before
+  the planting window, growing through it, harvest-ready once the real sourced harvest month range begins). A
+  crop whose planting window has already passed for the chosen date is shown back at `packet` stage labeled
+  "out of season" rather than guessing at a fabricated growth state.
 
 ## Status
 
-Repo scaffold only: no generator code yet. Depends on `@avioweave/plants` (peer) once that's published.
+Real: 40-crop data, bed/row layout and growth-stage logic (`src/`), a live two-view demo (`docs/`), and tests
+covering crop-data schema/image presence, spacing math, growth-stage timelines and zone/planting-window lookups.
+Depends on `@avioweave/plants` (a real dependency) for its date/zone/seed engine.
