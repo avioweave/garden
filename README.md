@@ -2,8 +2,6 @@
 
 # AvioWeave Garden
 
-> **Working codename — not yet confirmed by Lewis.**
-
 Cultivated, deliberately planted plants for three.js: ornamentals and food crops set out by a person in beds,
 rows and borders — roses, hostas, tulips, tomatoes and vegetable rows, cultivars bred for color and yield rather
 than the wild native species [AvioWeave Plants](https://github.com/avioweave/plants) scatters by habitat.
