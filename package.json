@@ -1,7 +1,7 @@
 {
   "name": "@avioweave/garden",
   "version": "0.1.0",
-  "description": "AvioWeave Garden: cultivated food crops (40 real University Extension/USDA-sourced vegetable varieties for Warren County, Virginia, USDA zones 6b/7a/7b) planted in real beds and rows, with growth-stage visuals from @avioweave/plants' phenology engine. Part of the AvioWeave family.",
+  "description": "AvioWeave Garden: a three.js vegetable bed planner with 40 crops and Warren County, Virginia planting windows for USDA zones 6b, 7a and 7b.",
   "type": "module",
   "main": "src/index.js",
   "private": true,
@@ -17,7 +17,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs"
   },
   "dependencies": {
     "@avioweave/plants": "github:avioweave/plants#main"
@@ -26,6 +27,7 @@
     "three": ">=0.170.0"
   },
   "devDependencies": {
+    "playwright": "^1.65.1",
     "three": "0.187.0"
   },
   "keywords": [

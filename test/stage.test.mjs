@@ -75,10 +75,62 @@ test('every crop/zone combination produces a valid, non-throwing stage for a ful
   const { CROPS, ZONES } = await import('../src/crops.js');
   for (const c of CROPS) {
     for (const z of ZONES) {
-      for (let doy = 1; doy <= 365; doy += 11) {
+      for (let doy = 1; doy <= 365; doy++) {
         const st = cropStage(c, z, doy);
         assert.ok(['packet', 'plant', 'harvest'].includes(st.stage), `${c.id}/${z}/day${doy}: bad stage ${st.stage}`);
         assert.ok(st.grow >= 0 && st.grow <= 1, `${c.id}/${z}/day${doy}: grow out of range ${st.grow}`);
+      }
+    }
+  }
+});
+
+test('reject impossible calendar dates, malformed and reversed planting ranges', () => {
+  for (const md of ['02-29', '04-31', '12-00', '13-01', '2-10', 'bad']) {
+    assert.throws(() => mmddToDoy(md), RangeError);
+  }
+  for (const when of ['2027-02-29', '2028-02-30', '2027-09-31', '', new Date(NaN)]) {
+    assert.throws(() => cropStage(getCrop('carrot'), '7a', when), RangeError);
+  }
+  const crop = { planting: { '7a': { spring: ['05-01', '04-20'] } } };
+  assert.throws(() => plantingWindows(crop, '7a'), RangeError);
+});
+
+test('leap years use calendar boundaries for both stage and planting status', () => {
+  const tomato = getCrop('tomato');
+  for (const date of ['04-19', '04-20', '08-01', '08-02', '10-15', '10-16', '12-31']) {
+    const expected = cropStage(tomato, '7a', '2027-' + date);
+    for (const when of ['2028-' + date, parseDate('2028-' + date), { date: '2028-' + date }]) {
+      assert.deepEqual(cropStage(tomato, '7a', when), expected);
+      assert.equal(inPlantingWindow(tomato, '7a', when), inPlantingWindow(tomato, '7a', mmddToDoy(date)));
+    }
+  }
+  const garlic = getCrop('garlic');
+  assert.deepEqual(cropStage(garlic, '7a', '2028-02-29'), cropStage(garlic, '7a', '2028-02-28'));
+});
+
+test('spring and fall harvest ranges are distinct and only garlic overwinters', async () => {
+  const { CROPS, ZONES } = await import('../src/crops.js');
+  const broccoli = getCrop('broccoli');
+  assert.deepEqual(harvestWindow(broccoli, 'fall'), [288, 319]);
+  assert.equal(cropStage(broccoli, '7a', '2027-07-01').stage, 'packet');
+  assert.deepEqual(cropStage(broccoli, '7a', '2027-08-01').window, [213, 244]);
+  assert.equal(cropStage(broccoli, '7a', '2027-10-20').stage, 'harvest');
+  for (const c of CROPS) for (const z of ZONES) {
+    const label = c.id + '/' + z;
+    assert.equal(cropStage(c, z, 1).stage, c.id === 'garlic' ? 'plant' : 'packet', label);
+    const windows = plantingWindows(c, z);
+    for (const { season, start, end } of windows) {
+      assert.ok(start >= 1 && start <= end && end <= 365, label);
+      for (let d = start; d <= end; d++) {
+        assert.equal(cropStage(c, z, d).outOfSeason, false, label);
+      }
+      if (c.harvest.includes(' and ')) {
+        const [first, last] = harvestWindow(c, season);
+        assert.ok(first < last && first >= start, label);
+        const stage = cropStage(c, z, first);
+        assert.equal(stage.season, season, label);
+        assert.deepEqual(stage.window, [start, end], label);
+        assert.equal(stage.stage, 'harvest', label);
       }
     }
   }

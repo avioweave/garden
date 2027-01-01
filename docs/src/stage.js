@@ -1,73 +1,49 @@
-// Growth-stage logic for a cultivated crop: which real image (packet / plant / harvest) a bed position should
-// show on a given date, for a given USDA zone, built on the crop's real sourced planting-window + harvest-month
-// data (crops.json). Reuses @avioweave/plants' date/day-of-year machinery (SEASONS/resolveDay/dayOfYear/
-// parseDate) rather than reinventing calendar math -- see README "What this reuses from Plants" for why
-// plantState() itself (Plants' perennial-wildflower phenology: budding/flowering/fall-color/winter-dormancy
-// forms) is NOT reused here: an annual vegetable bed doesn't go through fall color or winter rosettes, forcing
-// it through that state machine would produce nonsense stages for a zucchini or a carrot.
-import { resolveDay, dayOfYear, parseDate } from '@avioweave/plants';
-import { plantingWindows } from './zone.js';
+// A seasonal preview based on outdoor planting dates and approximate harvest months.
+// The data has no individual sowing date or days-to-maturity model.
+import { gardenDay, plantingWindows } from './zone.js';
 
 const MONTH_MID_DOY = {
   jan: 15, feb: 45, mar: 74, apr: 105, may: 135, jun: 166,
   jul: 196, aug: 227, sep: 258, oct: 288, nov: 319, dec: 349,
 };
 
-/** 'Jul\u2013Oct' / 'Jul-Oct' (garden.json's `harvest` field) -> [startDoy, endDoy], both approximate mid-month. */
-export function harvestWindow(crop) {
-  const m = /([a-z]{3})[^a-z]+([a-z]{3})/i.exec(crop.harvest || '');
+/** Mid-month estimates. A single range applies to both planting seasons. */
+export function harvestWindow(crop, season = 'spring') {
+  const ranges = [...(crop.harvest || '').matchAll(/([a-z]{3})\s*[-–—]\s*([a-z]{3})/gi)];
+  const m = (season === 'fall' && ranges[1]) || ranges[0];
   if (!m) return null;
-  const a = MONTH_MID_DOY[m[1].toLowerCase()];
-  const b = MONTH_MID_DOY[m[2].toLowerCase()];
-  if (a == null || b == null) return null;
-  return [a, b];
+  const start = MONTH_MID_DOY[m[1].toLowerCase()];
+  const end = MONTH_MID_DOY[m[2].toLowerCase()];
+  return start && end ? [start, end] : null;
 }
-
-const clamp01 = (v) => Math.max(0, Math.min(1, v));
-const wrap = (d) => ((d - 1) % 365 + 365) % 365 + 1;
-// d inside the (possibly year-wrapping) window [a, b] -- same convention as Plants' phenology.js inWin()
-const inWin = (d, a, b) => (a <= b ? d >= a && d <= b : d >= a || d <= b);
-// fraction of the way through a (possibly year-wrapping) window [a, b] -- same convention as Plants' winT(),
-// needed for overwintering crops like garlic (planted fall, harvested the following summer)
-const ramp = (d, a, b) => { a = wrap(a); b = wrap(b); const span = ((b - a) % 365 + 365) % 365 || 365; return clamp01((((d - a) % 365 + 365) % 365) / span); };
 
 /**
- * The real growth stage of a crop planted in its spring (or fall) window, for `zone` on `when` (anything
- * @avioweave/plants' resolveDay() accepts: a day-of-year number, a Date, 'YYYY-MM-DD', or a SEASONS key).
- * Returns { stage: 'packet' | 'plant' | 'harvest', grow, season, window, outOfSeason }:
- *   stage       which real image to show (packet/plant/harvest -- crops.json's images.*)
- *   grow        0..1 how far through the planting->harvest arc (only meaningful while stage === 'plant')
- *   season      'spring' | 'fall' | null -- which real planting window this reflects
- *   window      the [startDoy, endDoy] planting window used, or null
- *   outOfSeason true when `when` falls after the harvest window and before the NEXT real planting window for
- *               this zone -- i.e. nothing is actually in the ground; shown as 'packet' (not a fabricated
- *               harvest image) rather than guessing. See README's "crop whose window has passed" note.
+ * Return the estimated stage and its actual planting window (inclusive day numbers).
+ * Outside a growing cycle, report the next planting window for reference.
  */
 export function cropStage(crop, zone, when) {
-  const doy = resolveDay(when);
-  const hw = harvestWindow(crop);
+  const doy = gardenDay(when);
   const windows = plantingWindows(crop, zone);
-  if (!windows.length) return { stage: 'packet', grow: 0, season: null, window: null, outOfSeason: true };
+  // Prefer the later planting when the two cycles overlap (e.g. July carrots).
+  for (const { season, start, end } of windows.slice().reverse()) {
+    const harvest = harvestWindow(crop, season);
+    const nextYear = crop.season === 'Overwintering';
+    const day = nextYear && doy < start ? doy + 365 : doy;
+    const offset = nextYear ? 365 : 0;
+    const harvestStart = harvest ? harvest[0] + offset : Infinity;
+    const lastDay = harvest ? Math.max(end, harvest[1] + offset) : end;
+    if (day < start || day > lastDay) continue;
 
-  // pick whichever real window (spring/fall) gives the arc [plantStart, harvestEnd] that `doy` falls inside,
-  // or -- when `doy` is in none of them -- the first real window (reported for reference; outOfSeason: true)
-  let best = null;
-  for (const w of windows) {
-    const start = w.start;
-    const end = hw ? hw[1] : w.end; // the real harvest-month end anchors the full growing arc when known
-    if (inWin(doy, start, end)) { best = { ...w, end }; break; }
-    if (!best) best = { ...w, end };
+    const ready = day >= harvestStart;
+    const grow = ready ? 1 : (day - start) / (harvestStart - start);
+    return { stage: ready ? 'harvest' : 'plant', grow, season, window: [start, end], outOfSeason: false };
   }
-  const { season, start, end } = best;
-  const harvestStart = hw ? hw[0] : end;
 
-  if (!inWin(doy, start, end)) {
-    return { stage: 'packet', grow: 0, season, window: [start, end], outOfSeason: true };
-  }
-  if (inWin(doy, harvestStart, end)) {
-    return { stage: 'harvest', grow: 1, season, window: [start, end], outOfSeason: false };
-  }
-  return { stage: 'plant', grow: ramp(doy, start, harvestStart), season, window: [start, end], outOfSeason: false };
+  const next = windows.find(w => w.start > doy) ?? windows[0];
+  return {
+    stage: 'packet', grow: 0, season: next?.season ?? null,
+    window: next ? [next.start, next.end] : null, outOfSeason: true,
+  };
 }
 
-export { dayOfYear, parseDate };
+export { dayOfYear, parseDate } from '@avioweave/plants';

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AvioWeave Garden: bed planner</title>
-<meta name="description" content="Pick a USDA zone and date, lay out a real garden bed, and see crops render at their real growth stage.">
+<meta name="description" content="Pick a USDA zone and date, lay out a real garden bed, and see planting windows and estimated growth stages.">
 <link rel="icon" href="../brand/favicon.ico" sizes="any">
 <link rel="stylesheet" href="planner.css">
 <script type="importmap">
@@ -26,13 +26,14 @@
   <a class="home" href="https://avioweave.github.io/"><img src="../brand/avioweave-icon-rounded.svg" width="22" height="22" alt="AvioWeave"></a>
   <nav><a href="../catalog/index.html">Catalog</a><a href="index.html" aria-current="page">Bed planner</a></nav>
   <label>Zone <select id="zone"><option value="6b">6b</option><option value="7a" selected>7a</option><option value="7b">7b</option></select></label>
-  <label>Date <input type="date" id="date"></label>
+  <label>Date <input type="date" id="date" min="0100-01-01" max="9999-12-31"></label>
   <button type="button" id="today">Today</button>
   <label>Bed width (m) <input type="number" id="bedWidth" value="3" min="1" max="10" step="0.5"></label>
   <label>Bed depth (m) <input type="number" id="bedDepth" value="10" min="1" max="30" step="0.5"></label>
 </form>
 <aside class="rows" id="rowsPanel">
   <h3>Rows (front to back)</h3>
+  <p id="fitWarning" role="status" hidden></p>
   <div id="rowsList"></div>
   <button class="add-row" type="button" id="addRow">+ Add a row</button>
 </aside>
@@ -41,9 +42,8 @@
   <div class="picker-grid" id="pickerGrid"></div>
 </div>
 <p class="stats" id="stats"></p>
-<p class="help">Drag to orbit, scroll to zoom. Planting windows and spacing come from the real sourced
-<a href="https://github.com/avioweave/garden/blob/main/src/crops.json">crops.json</a>; growth stages reuse
-<a href="https://github.com/avioweave/plants">@avioweave/plants</a>' date math.</p>
+<p class="help">Drag to orbit, scroll to zoom. Stages are estimates. Check local frost dates before planting.
+<a href="../catalog/index.html#sources">Sources</a></p>
 <script type="module" src="planner.js"></script>
 </body>
 </html>

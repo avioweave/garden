@@ -1,5 +1,6 @@
 // Crop-data schema validation: every real crop in crops.json has the real fields the generator/demo need, and
 // the real packet/plant/harvest images (both resolutions) actually exist on disk for every crop.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -17,7 +18,7 @@ test('40 real crops, unique ids', () => {
 test('region is the real Warren County, Virginia data drop', () => {
   assert.match(REGION, /Warren County/);
   assert.deepEqual(ZONES, ['6b', '7a', '7b']);
-  assert.ok(ZONES.includes(DEFAULT_ZONE));
+  assert.equal(DEFAULT_ZONE, '7a');
 });
 
 test('every crop has a real University Extension / USDA citation trail', () => {
@@ -56,8 +57,24 @@ test('every crop has real packet/plant/harvest images at 512 and 768 on disk', (
   }
 });
 
-test('exactly 240 real crop images shipped (40 crops x 3 kinds x 2 resolutions)', () => {
-  let count = 0;
-  for (const c of CROPS) for (const res of ['512', '768']) count += Object.keys(c.images[res]).length - 2; // -width,-height
-  assert.equal(count, 240);
+test('240 distinct files match their crop, stage and size in both trees', () => {
+  const hashes = new Set();
+  for (const crop of CROPS) for (const res of ['512', '768']) {
+    for (const kind of ['packet', 'plant', 'harvest']) {
+      const file = crop.images[res][kind];
+      const ext = kind === 'packet' ? 'jpg' : 'png';
+      assert.equal(file, `assets/garden/${crop.id}/${kind}-${res}.${ext}`);
+      const bytes = fs.readFileSync(path.join(ROOT, file));
+      hashes.add(createHash('sha256').update(bytes).digest('hex'));
+      assert.ok(bytes.equals(fs.readFileSync(path.join(ROOT, 'docs', file))), file);
+    }
+  }
+  assert.equal(hashes.size, 240);
+});
+
+test('the GitHub Pages demo ships the same modules and crop data as the library', () => {
+  for (const file of fs.readdirSync(path.join(ROOT, 'src'))) {
+    const read = dir => fs.readFileSync(path.join(ROOT, dir, 'src', file), 'utf8');
+    assert.equal(read('docs'), read('.'), file);
+  }
 });

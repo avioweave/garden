@@ -2,19 +2,18 @@
 // (../src/layout.js, stage.js) which itself reuses @avioweave/plants' date/zone/seed engine.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { getCrop, CROP_TABLE } from '../src/crops.js';
+import { getCrop, CROPS as crops, DEFAULT_ZONE } from '../src/crops.js';
 import { cropStage } from '../src/stage.js';
 import { layoutBed } from '../src/layout.js';
 import { inPlantingWindow } from '../src/zone.js';
+import { createCropBillboard } from '../src/render.js';
 
-const crops = CROP_TABLE.crops;
 const state = {
-  zone: '7a',
+  zone: DEFAULT_ZONE,
   date: new Date(),
   bed: { width: 3, depth: 10 },
-  rows: [{ cropId: 'tomato' }, { cropId: 'carrot' }, { cropId: 'basil_stand_in' }].filter((r) => getCrop(r.cropId)),
+  rows: [{ cropId: 'tomato' }, { cropId: 'carrot' }],
 };
-if (!state.rows.length) state.rows = [{ cropId: crops[0].id }];
 
 const canvas = document.getElementById('scene');
 const zoneSel = document.getElementById('zone');
@@ -29,7 +28,11 @@ const pickerGrid = document.getElementById('pickerGrid');
 const pickerSearch = document.getElementById('pickerSearch');
 const statsEl = document.getElementById('stats');
 
-function toISO(d) { return d.toISOString().slice(0, 10); }
+function toISO(d) {
+  const pad = n => String(n).padStart(2, '0');
+  return `${String(d.getFullYear()).padStart(4, '0')}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+zoneSel.value = state.zone;
 dateInput.value = toISO(state.date);
 
 // --- three.js scene ---------------------------------------------------
@@ -45,8 +48,8 @@ let controls;
 if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(2, 0.5, 3);
-  controls.update();
+  controls.maxPolarAngle = Math.PI / 2;
+  controls.addEventListener('change', requestRender);
 }
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x3a2f1e, 1.1));
@@ -59,41 +62,45 @@ const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), groundMat);
 ground.rotation.x = -Math.PI / 2;
 scene.add(ground);
 
-const textureCache = new Map();
-function loadTexture(url) {
-  let t = textureCache.get(url);
-  if (!t) { t = new THREE.TextureLoader().load(url); t.colorSpace = THREE.SRGBColorSpace; textureCache.set(url, t); }
-  return t;
+const bedGroup = new THREE.Group();
+const bedFrame = new THREE.Group();
+scene.add(bedGroup, bedFrame);
+
+// OrbitControls has no damping. Draw on camera, texture or layout changes only.
+let pending = false;
+function requestRender() {
+  if (!renderer || pending) return;
+  pending = true;
+  requestAnimationFrame(() => {
+    pending = false;
+    for (const mesh of bedGroup.children) mesh.quaternion.copy(camera.quaternion);
+    renderer.render(scene, camera);
+  });
 }
 
-let bedGroup = new THREE.Group();
-scene.add(bedGroup);
-let bedFrame = new THREE.Group();
-scene.add(bedFrame);
-
-function billboardFor(crop, stage) {
-  const img = crop.images['512'];
-  const url = '../' + img[stage.stage];
-  const inRowM = crop._spacing.inRow.mid;
-  const h = Math.max(0.3, inRowM * 1.6);
-  const w = h * (img.width / img.height);
-  const geo = new THREE.PlaneGeometry(w, h);
-  geo.translate(0, h / 2, 0);
-  const mat = new THREE.MeshBasicMaterial({ map: loadTexture(url), transparent: true, alphaTest: 0.08, side: THREE.DoubleSide });
-  return new THREE.Mesh(geo, mat);
+function clearMeshes(group) {
+  // Cloned plants share geometry and material. Keep their cached textures for reuse.
+  for (const key of ['geometry', 'material']) {
+    for (const resource of new Set(group.children.map(mesh => mesh[key]))) resource.dispose();
+  }
+  group.clear();
 }
 
 function rebuildScene() {
-  bedGroup.clear();
-  bedFrame.clear();
+  clearMeshes(bedGroup);
+  clearMeshes(bedFrame);
 
   const rows = state.rows.map((r) => ({ crop: getCrop(r.cropId), zone: state.zone }));
   const layout = layoutBed(state.bed, rows);
 
-  // bed outline (a simple raised border so "a real bed" reads visually)
+  // Keep the outline at the requested size, even when rows overflow.
   const borderMat = new THREE.MeshStandardMaterial({ color: 0x3a2b1a, roughness: 0.9 });
   const t = 0.08;
-  const depth = Math.max(layout.depth, state.bed.depth);
+  const { width, depth } = state.bed;
+  const warning = document.getElementById('fitWarning');
+  warning.hidden = layout.depth <= depth;
+  warning.textContent = warning.hidden ? '' :
+    `Rows need ${(Math.ceil(layout.depth * 100) / 100).toFixed(2)} m of depth. Increase bed depth or remove rows.`;
   const mk = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.18, d), borderMat); m.position.set(x, 0.09, z); return m; };
   bedFrame.add(mk(state.bed.width + t * 2, t, state.bed.width / 2, -t / 2));
   bedFrame.add(mk(state.bed.width + t * 2, t, state.bed.width / 2, depth + t / 2));
@@ -105,89 +112,131 @@ function rebuildScene() {
   bedFrame.add(bedFloor);
 
   const stageCounts = { packet: 0, plant: 0, harvest: 0 };
-  controls && (controls.target.set(state.bed.width / 2, 0.4, depth / 2));
-
-  import('../src/spacing.js').then(({ spacingFor }) => {
-    for (const row of layout.rows) {
-      row.crop._spacing = spacingFor(row.crop);
-      const st = cropStage(row.crop, row.zone, state.date);
-      stageCounts[st.stage]++;
-      for (const p of row.plants) {
-        const mesh = billboardFor(row.crop, st);
-        mesh.position.set(p.x, 0, p.z);
-        mesh.rotation.y = p.u * Math.PI;
-        bedGroup.add(mesh);
-      }
+  rowsList.replaceChildren();
+  for (const row of layout.rows) {
+    const st = cropStage(row.crop, row.zone, state.date);
+    stageCounts[st.stage]++;
+    renderRow(row.crop, row.row, st);
+    if (!renderer) continue;
+    const plant = createCropBillboard(row.crop, st, { baseAssetPath: '../', onLoad: requestRender });
+    for (const p of row.plants) {
+      const mesh = plant.clone();
+      mesh.position.set(p.x, 0, depth - p.z);
+      bedGroup.add(mesh);
     }
-    renderRowsPanel(layout);
-    statsEl.textContent = `${layout.rows.length} rows, ${layout.rows.reduce((n, r) => n + r.plants.length, 0)} plants\n` +
-      `packet ${stageCounts.packet} \u00b7 growing ${stageCounts.plant} \u00b7 harvest ${stageCounts.harvest}\n` +
-      `bed ${state.bed.width.toFixed(1)} x ${depth.toFixed(1)} m \u00b7 zone ${state.zone} \u00b7 ${toISO(state.date)}`;
-  });
+  }
+  const count = layout.rows.reduce((n, r) => n + r.plants.length, 0);
+  statsEl.textContent = `${layout.rows.length} row${layout.rows.length === 1 ? '' : 's'}, ${count} plant${count === 1 ? '' : 's'}\n` +
+    `packet ${stageCounts.packet} · growing ${stageCounts.plant} · harvest ${stageCounts.harvest}\n` +
+    `bed ${width.toFixed(1)} × ${depth.toFixed(1)} m · zone ${state.zone} · ${toISO(state.date)}`;
+  bedExtent = Math.max(depth, layout.depth);
+  frameBed(bedExtent);
+  requestRender();
 }
 
-function renderRowsPanel() {
-  rowsList.innerHTML = '';
-  for (let i = 0; i < state.rows.length; i++) {
-    const crop = getCrop(state.rows[i].cropId);
-    if (!crop) continue;
-    const st = cropStage(crop, state.zone, state.date);
-    const inWindow = inPlantingWindow(crop, state.zone, (function () {
-      const d = state.date; const start = Date.UTC(d.getFullYear(), 0, 1);
-      return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - start) / 86400000) + 1;
-    })());
-    const div = document.createElement('div');
-    div.className = 'row-item';
-    div.innerHTML = `<img src="../${crop.images['512'].packet}" alt=""> <span class="name">${crop.name}</span>` +
-      `<span class="stage ${st.stage}">${st.stage}${st.outOfSeason ? ' \u00b7 out of season' : (inWindow ? ' \u00b7 in window' : '')}</span>` +
-      `<button type="button" data-i="${i}" aria-label="Remove row">\u2715</button>`;
-    div.querySelector('button').addEventListener('click', () => { state.rows.splice(i, 1); rebuildScene(); });
-    rowsList.appendChild(div);
-  }
+const monthDay = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+function plantingDates(crop) {
+  return Object.entries(crop.planting[state.zone])
+    .filter(([, range]) => range)
+    .map(([season, range]) => {
+      const dates = range.map(md => monthDay.format(new Date('2001-' + md + 'T12:00:00')));
+      return `${season === 'spring' ? 'Spring' : 'Fall'} ${dates.join('–')}`;
+    }).join(' · ');
+}
+
+function renderRow(crop, i, st) {
+  const inWindow = inPlantingWindow(crop, state.zone, state.date);
+  const div = document.createElement('div');
+  div.className = 'row-item';
+  div.innerHTML = `
+    <img src="../${crop.images['512'][st.stage]}" alt="">
+    <span class="name">${crop.name}</span>
+    <span class="stage ${st.stage}">${st.stage}${st.outOfSeason ? ' · out of season' : (inWindow ? ' · in window' : '')}</span>
+    <button type="button" aria-label="Remove ${crop.name} row">✕</button>
+    <div class="windows">Plant · ${plantingDates(crop)}</div>
+    <div class="harvest-dates">Harvest · ${crop.harvest}</div>`;
+  div.querySelector('button').addEventListener('click', () => { state.rows.splice(i, 1); rebuildScene(); });
+  rowsList.appendChild(div);
 }
 
 function renderPickerGrid(filter = '') {
   pickerGrid.innerHTML = '';
-  const term = filter.toLowerCase();
+  const term = filter.trim().toLowerCase();
   for (const c of crops) {
-    if (term && !(c.name + c.latin).toLowerCase().includes(term)) continue;
+    if (term && !(c.name + ' ' + c.latin).toLowerCase().includes(term)) continue;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'picker-opt';
     btn.innerHTML = `<img src="../${c.images['512'].packet}" alt=""><span>${c.name}</span>`;
-    btn.addEventListener('click', () => { state.rows.push({ cropId: c.id }); picker.hidden = true; rebuildScene(); });
+    btn.addEventListener('click', () => {
+      state.rows.push({ cropId: c.id });
+      picker.hidden = true;
+      rebuildScene();
+      rowsList.lastElementChild.scrollIntoView({ block: 'nearest' });
+    });
     pickerGrid.appendChild(btn);
   }
 }
 
-addRowBtn.addEventListener('click', () => { renderPickerGrid(pickerSearch.value); picker.hidden = false; pickerSearch.focus(); });
+addRowBtn.addEventListener('click', () => { pickerSearch.value = ''; renderPickerGrid(); picker.hidden = false; pickerSearch.focus(); });
+pickerSearch.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    picker.hidden = true;
+    addRowBtn.focus();
+  }
+});
 pickerSearch.addEventListener('input', () => renderPickerGrid(pickerSearch.value));
 document.addEventListener('click', (e) => { if (!picker.hidden && !picker.contains(e.target) && e.target !== addRowBtn) picker.hidden = true; });
 
 zoneSel.addEventListener('change', () => { state.zone = zoneSel.value; rebuildScene(); });
-dateInput.addEventListener('change', () => { state.date = new Date(dateInput.value + 'T00:00:00'); rebuildScene(); });
-todayBtn.addEventListener('click', () => { state.date = new Date(); dateInput.value = toISO(state.date); rebuildScene(); });
-bedWidthInput.addEventListener('change', () => { state.bed.width = +bedWidthInput.value; rebuildScene(); });
-bedDepthInput.addEventListener('change', () => { state.bed.depth = +bedDepthInput.value; rebuildScene(); });
+dateInput.addEventListener('change', () => {
+  if (!dateInput.value || !dateInput.validity.valid) {
+    dateInput.value = toISO(state.date);
+    return;
+  }
+  state.date = new Date(dateInput.value + 'T00:00:00');
+  rebuildScene();
+});
+todayBtn.addEventListener('click', () => {
+  state.date = new Date();
+  dateInput.value = toISO(state.date);
+  rebuildScene();
+});
+for (const [input, key] of [[bedWidthInput, 'width'], [bedDepthInput, 'depth']]) {
+  input.addEventListener('change', () => {
+    if (!input.value || !input.validity.valid) {
+      input.value = state.bed[key];
+      return;
+    }
+    state.bed[key] = input.valueAsNumber;
+    rebuildScene();
+  });
+}
 
 // deep link from the catalog: ../planner/index.html#crop=tomato
 const hashCrop = new URLSearchParams(location.hash.slice(1)).get('crop');
 if (hashCrop && getCrop(hashCrop)) state.rows = [{ cropId: hashCrop }];
 
-function resize() {
-  const w = innerWidth, h = innerHeight;
-  camera.aspect = w / h; camera.updateProjectionMatrix();
-  renderer && renderer.setSize(w, h);
+// Reframe on size changes without resetting the user's orbit on date/zone changes.
+let framedSize, bedExtent;
+function frameBed(extent) {
+  if (!controls) return;
+  const { width, depth } = state.bed;
+  const size = [width, depth, extent, canvas.clientWidth, canvas.clientHeight].join(',');
+  if (size === framedSize) return;
+  framedSize = size;
+  camera.aspect = canvas.clientWidth / canvas.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  controls.target.set(width / 2, 0.25, depth - extent / 2);
+  const distance = Math.max(extent, (width + extent * 0.3) / camera.aspect, 3) * 1.35;
+  camera.position.set(0.24, 0.75, 0.62).multiplyScalar(distance).add(controls.target);
+  controls.update();
 }
-addEventListener('resize', resize);
-resize();
 
-function animate() {
-  requestAnimationFrame(animate);
-  controls && controls.update();
-  renderer && renderer.render(scene, camera);
-}
-
+new ResizeObserver(() => {
+  frameBed(bedExtent);
+  requestRender();
+}).observe(canvas);
 window.demo = { state, rebuildScene, getCrop };
 rebuildScene();
-animate();

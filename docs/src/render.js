@@ -5,10 +5,10 @@ import * as THREE from 'three';
 import { spacingFor } from './spacing.js';
 
 const textureCache = new Map();
-function loadTexture(url) {
+function loadTexture(url, onLoad) {
   let t = textureCache.get(url);
   if (!t) {
-    t = new THREE.TextureLoader().load(url);
+    t = new THREE.TextureLoader().load(url, onLoad);
     t.colorSpace = THREE.SRGBColorSpace;
     textureCache.set(url, t);
   }
@@ -19,7 +19,7 @@ function loadTexture(url) {
  * A billboard (DoubleSide plane, alphaTest cutout) for one crop at one placement, textured with the real
  * packet/plant/harvest image matching `stage.stage` (crops.json's images[res]).
  */
-export function createCropBillboard(crop, stage, { res = '512', baseAssetPath = '' } = {}) {
+export function createCropBillboard(crop, stage, { res = '512', baseAssetPath = '', onLoad } = {}) {
   const img = crop.images[res];
   const url = baseAssetPath + img[stage.stage];
   const sp = spacingFor(crop);
@@ -28,7 +28,7 @@ export function createCropBillboard(crop, stage, { res = '512', baseAssetPath = 
   const geo = new THREE.PlaneGeometry(w, h);
   geo.translate(0, h / 2, 0);
   const mat = new THREE.MeshBasicMaterial({
-    map: loadTexture(url), transparent: true, alphaTest: 0.1, side: THREE.DoubleSide, depthWrite: true,
+    map: loadTexture(url, onLoad), transparent: true, alphaTest: 0.1, side: THREE.DoubleSide, depthWrite: true,
   });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.userData = { cropId: crop.id, stage: stage.stage, grow: stage.grow };

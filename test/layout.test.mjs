@@ -32,14 +32,17 @@ test('layoutBed: tomato row count matches real spacing for the bed width', () =>
   assert.equal(layout.rows.length, 1);
 });
 
-test('layoutBed: multiple rows advance by real between-row spacing', () => {
+test('layoutBed: each row is centered within its own between-row spacing', () => {
   const carrot = getCrop('carrot');
   const beet = getCrop('beet');
   const bed = { width: 2, depth: 10 };
   const layout = layoutBed(bed, [{ crop: carrot, zone: '7a' }, { crop: beet, zone: '7a' }]);
   assert.equal(layout.rows.length, 2);
   const spCarrot = spacingFor(carrot);
-  assert.ok(Math.abs(layout.rows[1].z - (layout.rows[0].z + spCarrot.betweenRows.mid)) < 1e-9);
+  const spBeet = spacingFor(beet);
+  assert.equal(layout.rows[0].z, spCarrot.betweenRows.mid / 2);
+  assert.equal(layout.rows[1].z, spCarrot.betweenRows.mid + spBeet.betweenRows.mid / 2);
+  assert.equal(layout.depth, spCarrot.betweenRows.mid + spBeet.betweenRows.mid);
 });
 
 test('layoutBed: positions stay within the bed width plus jitter, deterministic across calls', () => {
@@ -57,4 +60,19 @@ test('fitsBed: flags a bed too shallow for the real row spacing of many crops', 
   const rows = ['pumpkin', 'watermelon', 'sweet_corn'].map((id) => ({ crop: getCrop(id), zone: '7a' }));
   assert.equal(fitsBed({ width: 4, depth: 1 }, rows), false);
   assert.equal(fitsBed({ width: 4, depth: 20 }, rows), true);
+});
+
+test('mixed rows keep every plant center within its own strip, even in narrow beds', () => {
+  const bed = { x: 5, z: -2, width: 1, depth: 100 };
+  const rows = CROPS.map(crop => ({ crop }));
+  const layout = layoutBed(bed, rows);
+  let front = bed.z;
+  for (const row of layout.rows) {
+    const back = front + row.spacingM.betweenRows;
+    for (const p of row.plants) {
+      assert.ok(p.x >= bed.x && p.x <= bed.x + bed.width, row.crop.id);
+      assert.ok(p.z >= front && p.z <= back, row.crop.id);
+    }
+    front = back;
+  }
 });

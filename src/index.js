@@ -1,4 +1,4 @@
-// AvioWeave Garden: cultivated food-crop beds/rows for three.js, using @avioweave/plants' growth-stage engine.
+// AvioWeave Garden: cultivated food-crop beds/rows for three.js, using calendar and seed utilities from @avioweave/plants.
 export const VERSION = '0.1.0';
 
 export { CROP_TABLE, CROPS, CROP_IDS, REGION, ZONES, DEFAULT_ZONE, FROST, NOTES, SOURCES, getCrop } from './crops.js';
